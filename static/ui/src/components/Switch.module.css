@@ -1,0 +1,122 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hs-space-1);
+}
+
+.label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hs-space-2);
+  min-block-size: var(--hs-control-height);
+  cursor: pointer;
+}
+
+.disabled {
+  cursor: not-allowed;
+  color: var(--hs-text-disabled);
+}
+
+/* The real input stays in the layout (focusable, hit-testable) but is visually replaced by the track. */
+.input {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-50%);
+  cursor: inherit;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  border: 2px solid var(--hs-border-input);
+  border-radius: var(--hs-radius-full);
+  background: var(--hs-surface);
+  transition:
+    background-color var(--hs-duration-fast) var(--hs-ease),
+    border-color var(--hs-duration-fast) var(--hs-ease);
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 2px;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: var(--hs-border-input);
+  transform: translateY(-50%);
+  transition:
+    transform var(--hs-duration-fast) var(--hs-ease),
+    background-color var(--hs-duration-fast) var(--hs-ease);
+}
+
+.label:hover:not(.disabled) .input:not(:checked) + .track {
+  background: var(--hs-subtle-hover);
+  border-color: var(--hs-text-subtle);
+}
+
+.label:hover:not(.disabled) .input:checked + .track {
+  border-color: var(--hs-brand-hover);
+  background: var(--hs-brand-hover);
+}
+
+.input:checked + .track {
+  border-color: var(--hs-brand);
+  background: var(--hs-brand);
+}
+
+.input:checked + .track .thumb {
+  background: var(--hs-on-brand);
+  transform: translate(1rem, -50%);
+}
+
+.input:focus-visible + .track {
+  outline: var(--hs-focus-ring-width) solid var(--hs-focus);
+  outline-offset: var(--hs-focus-ring-offset);
+}
+
+.input:disabled + .track {
+  opacity: 0.5;
+}
+
+.text {
+  font-weight: var(--hs-weight-medium);
+}
+
+.state {
+  color: var(--hs-text-subtle);
+  font-size: var(--hs-text-sm);
+}
+
+.hint {
+  padding-inline-start: calc(2.25rem + var(--hs-space-2));
+  color: var(--hs-text-subtle);
+  font-size: var(--hs-text-sm);
+}
+
+@media (forced-colors: active) {
+  .track {
+    border-color: ButtonText;
+  }
+
+  .thumb {
+    background: ButtonText;
+  }
+
+  .input:checked + .track {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .input:checked + .track .thumb {
+    background: HighlightText;
+  }
+}

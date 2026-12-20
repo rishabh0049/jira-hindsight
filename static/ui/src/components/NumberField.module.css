@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--hs-space-2);
+}
+
+.input {
+  max-inline-size: 10rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--hs-text-subtle);
+  font-size: var(--hs-text-sm);
+}

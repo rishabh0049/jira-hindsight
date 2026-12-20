@@ -1,0 +1,62 @@
+.root {
+  display: inline-flex;
+  color: var(--hs-brand);
+  line-height: 0;
+}
+
+.sm {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.md {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.lg {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.ring {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: spin 0.9s linear infinite;
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke-width: 3;
+}
+
+.track {
+  stroke: currentcolor;
+  opacity: 0.25;
+}
+
+.arc {
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-dasharray: 20 100;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: no spinning (the global rule stops the loop); keep a visible partial ring + the label. */
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .root {
+    color: CanvasText;
+  }
+}

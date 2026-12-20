@@ -1,0 +1,57 @@
+.root {
+  display: block;
+  inline-size: 100%;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hs-space-2);
+}
+
+.bar {
+  display: block;
+  inline-size: var(--sk-w, 100%);
+  block-size: var(--sk-h, 1em);
+  border-radius: var(--hs-radius-2);
+  background: linear-gradient(
+    90deg,
+    var(--hs-neutral) 25%,
+    var(--hs-neutral-hover) 37%,
+    var(--hs-neutral) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.block {
+  block-size: var(--sk-h, 8rem);
+}
+
+.last {
+  inline-size: 60%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+    background: var(--hs-neutral);
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    background: GrayText;
+    opacity: 0.3;
+  }
+}

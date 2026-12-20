@@ -1,0 +1,102 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hs-space-2);
+  min-inline-size: var(--hs-target-min);
+  min-block-size: var(--hs-control-height);
+  padding: 0 var(--hs-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--hs-radius-control);
+  font: inherit;
+  font-weight: var(--hs-weight-medium);
+  line-height: var(--hs-leading-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--hs-duration-fast) var(--hs-ease),
+    border-color var(--hs-duration-fast) var(--hs-ease),
+    color var(--hs-duration-fast) var(--hs-ease);
+}
+
+.sm {
+  min-block-size: var(--hs-control-height-sm);
+  padding: 0 var(--hs-space-2);
+  font-size: var(--hs-text-sm);
+}
+
+.label {
+  min-inline-size: 0;
+}
+
+.primary {
+  background: var(--hs-brand);
+  color: var(--hs-on-brand);
+}
+
+.primary:hover:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-brand-hover);
+}
+
+.primary:active:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-brand-pressed);
+}
+
+.secondary {
+  background: var(--hs-neutral);
+  color: var(--hs-text);
+}
+
+.secondary:hover:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-neutral-hover);
+}
+
+.secondary:active:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-neutral-pressed);
+}
+
+.subtle {
+  background: transparent;
+  color: var(--hs-text);
+}
+
+.subtle:hover:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-subtle-hover);
+}
+
+.subtle:active:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-subtle-pressed);
+}
+
+.danger {
+  background: var(--hs-danger);
+  color: var(--hs-on-danger);
+}
+
+.danger:hover:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-danger-hover);
+}
+
+.danger:active:not(:disabled, [aria-busy='true']) {
+  background: var(--hs-danger-pressed);
+}
+
+.root:disabled {
+  background: var(--hs-neutral);
+  color: var(--hs-text-disabled);
+}
+
+.loading {
+  cursor: progress;
+}
+
+@media (forced-colors: active) {
+  .root {
+    border-color: ButtonText;
+  }
+
+  .root:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

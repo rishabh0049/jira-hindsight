@@ -1,0 +1,140 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--hs-z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hs-space-4);
+  background: var(--hs-blanket);
+  animation: fade-in var(--hs-duration-enter) var(--hs-ease);
+}
+
+.backdropDrawer {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-block-size: 100%;
+  inline-size: 100%;
+  background: var(--hs-surface-overlay);
+  color: var(--hs-text);
+  box-shadow: var(--hs-elevation-overlay);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.dialog {
+  border-radius: var(--hs-radius-3);
+  animation: dialog-in var(--hs-duration-enter) var(--hs-ease-out);
+}
+
+.drawer {
+  block-size: 100%;
+  border-start-start-radius: var(--hs-radius-3);
+  border-end-start-radius: var(--hs-radius-3);
+  animation: slide-in var(--hs-duration-enter) var(--hs-ease-out);
+}
+
+.dialog.sm {
+  max-inline-size: 24rem;
+}
+
+.dialog.md {
+  max-inline-size: 36rem;
+}
+
+.dialog.lg {
+  max-inline-size: 52rem;
+}
+
+.drawer.sm {
+  max-inline-size: 24rem;
+}
+
+.drawer.md {
+  max-inline-size: 32rem;
+}
+
+.drawer.lg {
+  max-inline-size: 44rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--hs-space-3);
+  padding: var(--hs-space-4) var(--hs-space-4) var(--hs-space-2);
+}
+
+.title {
+  font-size: var(--hs-text-xl);
+}
+
+.description {
+  padding: 0 var(--hs-space-4);
+  color: var(--hs-text-subtle);
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--hs-space-2) var(--hs-space-4) var(--hs-space-4);
+  min-block-size: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hs-space-2);
+  padding: var(--hs-space-3) var(--hs-space-4);
+  border-block-start: 1px solid var(--hs-border);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border: 2px solid CanvasText;
+  }
+}

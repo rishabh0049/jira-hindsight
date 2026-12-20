@@ -1,0 +1,40 @@
+/* Shared look for native form controls (Select, NumberField). Applied alongside each component's own class. */
+.control {
+  inline-size: 100%;
+  min-block-size: var(--hs-control-height);
+  padding: 0 var(--hs-space-2);
+  border: 1px solid var(--hs-border-input);
+  border-radius: var(--hs-radius-control);
+  background: var(--hs-surface);
+  color: var(--hs-text);
+  font: inherit;
+  transition:
+    background-color var(--hs-duration-fast) var(--hs-ease),
+    border-color var(--hs-duration-fast) var(--hs-ease);
+}
+
+.control:hover:not(:disabled) {
+  background: var(--hs-subtle-hover);
+  border-color: var(--hs-text-subtle);
+}
+
+.control:focus-visible {
+  border-color: var(--hs-focus);
+}
+
+.control:disabled {
+  border-color: var(--hs-border);
+  background: var(--hs-neutral);
+  color: var(--hs-text-disabled);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--hs-danger);
+  box-shadow: inset 0 0 0 1px var(--hs-danger);
+}
+
+@media (forced-colors: active) {
+  .control {
+    border-color: FieldText;
+  }
+}

@@ -1,0 +1,39 @@
+.root {
+  background: var(--hs-surface-raised);
+  border: 1px solid var(--hs-border);
+  border-radius: var(--hs-radius-3);
+  box-shadow: var(--hs-elevation-raised);
+  min-inline-size: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hs-space-3);
+  padding: var(--hs-space-4) var(--hs-space-4) 0;
+}
+
+.heading {
+  font-size: var(--hs-text-lg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--hs-space-2);
+}
+
+.body {
+  padding: var(--hs-space-4);
+}
+
+.flush {
+  padding: 0;
+}
+
+@media (forced-colors: active) {
+  .root {
+    border-color: CanvasText;
+  }
+}

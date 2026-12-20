@@ -1,0 +1,339 @@
+/*
+ * Hindsight design tokens.
+ *
+ * Layering (plan/06 §4 "Theming"):
+ *   1. `--hs-fb-*`  fallback palette. Light in :root, dark under [data-color-mode='dark'] and, for
+ *                   `auto`/unset, under prefers-color-scheme. Used only when Atlassian's `--ds-*` tokens are
+ *                   absent (theme.enable() failed, harness, unit tests).
+ *   2. `--hs-*`     semantic tokens: `var(--ds-xxx, var(--hs-fb-xxx))`. Components only ever read these.
+ *   3. Loss ramp    5-step sequential amber -> crimson, defined per theme (NOT from --ds-*; no equivalent exists).
+ *
+ * Colour is never the only channel: the loss ramp is always paired with numeric labels and stroke patterns.
+ * Contrast of every pair below is asserted in src/styles/tokens.test.ts (AA: 4.5:1 text, 3:1 graphics).
+ * Keep the dark block and the `auto` media block identical (also asserted).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- fallback palette: light ---- */
+  --hs-fb-surface: #ffffff;
+  --hs-fb-surface-raised: #ffffff;
+  --hs-fb-surface-sunken: #f8f8f8;
+  --hs-fb-surface-overlay: #ffffff;
+  --hs-fb-text: #292a2e;
+  --hs-fb-text-subtle: #505258;
+  --hs-fb-text-subtlest: #6b6e76;
+  --hs-fb-text-disabled: #8c8f97;
+  --hs-fb-link: #1868db;
+  --hs-fb-border: #dddee1;
+  --hs-fb-border-input: #7d818a;
+  --hs-fb-focus: #1868db;
+  --hs-fb-brand: #1868db;
+  --hs-fb-brand-hover: #1558bc;
+  --hs-fb-brand-pressed: #123263;
+  --hs-fb-on-brand: #ffffff;
+  --hs-fb-neutral: #f0f1f2;
+  --hs-fb-neutral-hover: #dddee1;
+  --hs-fb-neutral-pressed: #cecfd2;
+  --hs-fb-subtle-hover: #f0f1f2;
+  --hs-fb-subtle-pressed: #dddee1;
+  --hs-fb-danger: #c9372c;
+  --hs-fb-danger-hover: #ae2e24;
+  --hs-fb-danger-pressed: #8c2a22;
+  --hs-fb-on-danger: #ffffff;
+  --hs-fb-selected: #e9f2ff;
+  --hs-fb-blanket: rgb(9 30 66 / 54%);
+  --hs-fb-shadow: rgb(30 31 33 / 25%);
+  --hs-fb-info-bg: #e9f2ff;
+  --hs-fb-info-border: #8fb8f6;
+  --hs-fb-info-text: #09326c;
+  --hs-fb-info-icon: #1868db;
+  --hs-fb-success-bg: #dcfff1;
+  --hs-fb-success-border: #7ee2b8;
+  --hs-fb-success-text: #164b35;
+  --hs-fb-success-icon: #1f845a;
+  --hs-fb-warning-bg: #fff5db;
+  --hs-fb-warning-border: #f5cd47;
+  --hs-fb-warning-text: #5e4200;
+  --hs-fb-warning-icon: #a54800;
+  --hs-fb-danger-bg: #ffecea;
+  --hs-fb-danger-border: #fd9891;
+  --hs-fb-danger-text: #5d1f1a;
+  --hs-fb-danger-icon: #c9372c;
+
+  /* ---- loss ramp: light (marks >= 3:1 on surfaces; text >= 4.5:1 on surfaces and on -bg) ---- */
+  --hs-loss-1: #b87d08;
+  --hs-loss-2: #bd5f0c;
+  --hs-loss-3: #bc4013;
+  --hs-loss-4: #b22318;
+  --hs-loss-5: #9a1b30;
+  --hs-loss-1-text: #946406;
+  --hs-loss-2-text: #a1510a;
+  --hs-loss-3-text: #ab3a11;
+  --hs-loss-4-text: #ab2117;
+  --hs-loss-5-text: #9c1b31;
+  --hs-loss-1-bg: #fef3dc;
+  --hs-loss-2-bg: #feebda;
+  --hs-loss-3-bg: #fee2d7;
+  --hs-loss-4-bg: #fed7d5;
+  --hs-loss-5-bg: #fed2da;
+}
+
+[data-color-mode='dark'] {
+  color-scheme: dark;
+
+  --hs-fb-surface: #1f1f21;
+  --hs-fb-surface-raised: #242528;
+  --hs-fb-surface-sunken: #18191a;
+  --hs-fb-surface-overlay: #2b2c2f;
+  --hs-fb-text: #cecfd2;
+  --hs-fb-text-subtle: #a9abaf;
+  --hs-fb-text-subtlest: #96999e;
+  --hs-fb-text-disabled: #6b6e76;
+  --hs-fb-link: #669df1;
+  --hs-fb-border: #3c3d40;
+  --hs-fb-border-input: #7e8188;
+  --hs-fb-focus: #669df1;
+  --hs-fb-brand: #669df1;
+  --hs-fb-brand-hover: #8fb8f6;
+  --hs-fb-brand-pressed: #b8d3fb;
+  --hs-fb-on-brand: #1f1f21;
+  --hs-fb-neutral: #2b2c2f;
+  --hs-fb-neutral-hover: #3c3d40;
+  --hs-fb-neutral-pressed: #4b4d51;
+  --hs-fb-subtle-hover: #2b2c2f;
+  --hs-fb-subtle-pressed: #3c3d40;
+  --hs-fb-danger: #f87168;
+  --hs-fb-danger-hover: #fd9891;
+  --hs-fb-danger-pressed: #ffd5d2;
+  --hs-fb-on-danger: #1f1f21;
+  --hs-fb-selected: #1c2b41;
+  --hs-fb-blanket: rgb(0 0 0 / 62%);
+  --hs-fb-shadow: rgb(0 0 0 / 60%);
+  --hs-fb-info-bg: #1c2b41;
+  --hs-fb-info-border: #1558bc;
+  --hs-fb-info-text: #cfe1fd;
+  --hs-fb-info-icon: #669df1;
+  --hs-fb-success-bg: #1c3329;
+  --hs-fb-success-border: #216e4e;
+  --hs-fb-success-text: #baf3db;
+  --hs-fb-success-icon: #4bce97;
+  --hs-fb-warning-bg: #38291a;
+  --hs-fb-warning-border: #a54800;
+  --hs-fb-warning-text: #fce4a6;
+  --hs-fb-warning-icon: #f5cd47;
+  --hs-fb-danger-bg: #42221f;
+  --hs-fb-danger-border: #ae2e24;
+  --hs-fb-danger-text: #ffd5d2;
+  --hs-fb-danger-icon: #f87168;
+
+  --hs-loss-1: #f7ba3f;
+  --hs-loss-2: #f39849;
+  --hs-loss-3: #ee7c52;
+  --hs-loss-4: #e85f55;
+  --hs-loss-5: #de4760;
+  --hs-loss-1-text: #ffc653;
+  --hs-loss-2-text: #feb16f;
+  --hs-loss-3-text: #faa383;
+  --hs-loss-4-text: #f79791;
+  --hs-loss-5-text: #f392a2;
+  --hs-loss-1-bg: #302817;
+  --hs-loss-2-bg: #312418;
+  --hs-loss-3-bg: #321f18;
+  --hs-loss-4-bg: #331a19;
+  --hs-loss-5-bg: #34191e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode='light'], [data-color-mode='dark']) {
+    color-scheme: dark;
+
+    --hs-fb-surface: #1f1f21;
+    --hs-fb-surface-raised: #242528;
+    --hs-fb-surface-sunken: #18191a;
+    --hs-fb-surface-overlay: #2b2c2f;
+    --hs-fb-text: #cecfd2;
+    --hs-fb-text-subtle: #a9abaf;
+    --hs-fb-text-subtlest: #96999e;
+    --hs-fb-text-disabled: #6b6e76;
+    --hs-fb-link: #669df1;
+    --hs-fb-border: #3c3d40;
+    --hs-fb-border-input: #7e8188;
+    --hs-fb-focus: #669df1;
+    --hs-fb-brand: #669df1;
+    --hs-fb-brand-hover: #8fb8f6;
+    --hs-fb-brand-pressed: #b8d3fb;
+    --hs-fb-on-brand: #1f1f21;
+    --hs-fb-neutral: #2b2c2f;
+    --hs-fb-neutral-hover: #3c3d40;
+    --hs-fb-neutral-pressed: #4b4d51;
+    --hs-fb-subtle-hover: #2b2c2f;
+    --hs-fb-subtle-pressed: #3c3d40;
+    --hs-fb-danger: #f87168;
+    --hs-fb-danger-hover: #fd9891;
+    --hs-fb-danger-pressed: #ffd5d2;
+    --hs-fb-on-danger: #1f1f21;
+    --hs-fb-selected: #1c2b41;
+    --hs-fb-blanket: rgb(0 0 0 / 62%);
+    --hs-fb-shadow: rgb(0 0 0 / 60%);
+    --hs-fb-info-bg: #1c2b41;
+    --hs-fb-info-border: #1558bc;
+    --hs-fb-info-text: #cfe1fd;
+    --hs-fb-info-icon: #669df1;
+    --hs-fb-success-bg: #1c3329;
+    --hs-fb-success-border: #216e4e;
+    --hs-fb-success-text: #baf3db;
+    --hs-fb-success-icon: #4bce97;
+    --hs-fb-warning-bg: #38291a;
+    --hs-fb-warning-border: #a54800;
+    --hs-fb-warning-text: #fce4a6;
+    --hs-fb-warning-icon: #f5cd47;
+    --hs-fb-danger-bg: #42221f;
+    --hs-fb-danger-border: #ae2e24;
+    --hs-fb-danger-text: #ffd5d2;
+    --hs-fb-danger-icon: #f87168;
+
+    --hs-loss-1: #f7ba3f;
+    --hs-loss-2: #f39849;
+    --hs-loss-3: #ee7c52;
+    --hs-loss-4: #e85f55;
+    --hs-loss-5: #de4760;
+    --hs-loss-1-text: #ffc653;
+    --hs-loss-2-text: #feb16f;
+    --hs-loss-3-text: #faa383;
+    --hs-loss-4-text: #f79791;
+    --hs-loss-5-text: #f392a2;
+    --hs-loss-1-bg: #302817;
+    --hs-loss-2-bg: #312418;
+    --hs-loss-3-bg: #321f18;
+    --hs-loss-4-bg: #331a19;
+    --hs-loss-5-bg: #34191e;
+  }
+}
+
+:root {
+  /* ---- semantic colour tokens (components read ONLY these) ---- */
+  --hs-surface: var(--ds-surface, var(--hs-fb-surface));
+  --hs-surface-raised: var(--ds-surface-raised, var(--hs-fb-surface-raised));
+  --hs-surface-sunken: var(--ds-surface-sunken, var(--hs-fb-surface-sunken));
+  --hs-surface-overlay: var(--ds-surface-overlay, var(--hs-fb-surface-overlay));
+  --hs-text: var(--ds-text, var(--hs-fb-text));
+  --hs-text-subtle: var(--ds-text-subtle, var(--hs-fb-text-subtle));
+  --hs-text-subtlest: var(--ds-text-subtlest, var(--hs-fb-text-subtlest));
+  --hs-text-disabled: var(--ds-text-disabled, var(--hs-fb-text-disabled));
+  --hs-link: var(--ds-link, var(--hs-fb-link));
+  --hs-border: var(--ds-border, var(--hs-fb-border));
+  --hs-border-input: var(--ds-border-input, var(--hs-fb-border-input));
+  --hs-focus: var(--ds-border-focused, var(--hs-fb-focus));
+  --hs-brand: var(--ds-background-brand-bold, var(--hs-fb-brand));
+  --hs-brand-hover: var(--ds-background-brand-bold-hovered, var(--hs-fb-brand-hover));
+  --hs-brand-pressed: var(--ds-background-brand-bold-pressed, var(--hs-fb-brand-pressed));
+  --hs-on-brand: var(--ds-text-inverse, var(--hs-fb-on-brand));
+  --hs-neutral: var(--ds-background-neutral, var(--hs-fb-neutral));
+  --hs-neutral-hover: var(--ds-background-neutral-hovered, var(--hs-fb-neutral-hover));
+  --hs-neutral-pressed: var(--ds-background-neutral-pressed, var(--hs-fb-neutral-pressed));
+  --hs-subtle-hover: var(--ds-background-neutral-subtle-hovered, var(--hs-fb-subtle-hover));
+  --hs-subtle-pressed: var(--ds-background-neutral-subtle-pressed, var(--hs-fb-subtle-pressed));
+  --hs-danger: var(--ds-background-danger-bold, var(--hs-fb-danger));
+  --hs-danger-hover: var(--ds-background-danger-bold-hovered, var(--hs-fb-danger-hover));
+  --hs-danger-pressed: var(--ds-background-danger-bold-pressed, var(--hs-fb-danger-pressed));
+  --hs-on-danger: var(--hs-fb-on-danger);
+  --hs-selected: var(--ds-background-selected, var(--hs-fb-selected));
+  --hs-blanket: var(--ds-blanket, var(--hs-fb-blanket));
+  --hs-shadow: var(--hs-fb-shadow);
+
+  --hs-info-bg: var(--hs-fb-info-bg);
+  --hs-info-border: var(--hs-fb-info-border);
+  --hs-info-text: var(--hs-fb-info-text);
+  --hs-info-icon: var(--hs-fb-info-icon);
+  --hs-success-bg: var(--hs-fb-success-bg);
+  --hs-success-border: var(--hs-fb-success-border);
+  --hs-success-text: var(--hs-fb-success-text);
+  --hs-success-icon: var(--hs-fb-success-icon);
+  --hs-warning-bg: var(--hs-fb-warning-bg);
+  --hs-warning-border: var(--hs-fb-warning-border);
+  --hs-warning-text: var(--hs-fb-warning-text);
+  --hs-warning-icon: var(--hs-fb-warning-icon);
+  --hs-danger-bg: var(--hs-fb-danger-bg);
+  --hs-danger-border: var(--hs-fb-danger-border);
+  --hs-danger-text: var(--hs-fb-danger-text);
+  --hs-danger-icon: var(--hs-fb-danger-icon);
+
+  /* ---- spacing (4 px grid) ---- */
+  --hs-space-0: 0;
+  --hs-space-05: 2px;
+  --hs-space-1: 4px;
+  --hs-space-2: 8px;
+  --hs-space-3: 12px;
+  --hs-space-4: 16px;
+  --hs-space-5: 20px;
+  --hs-space-6: 24px;
+  --hs-space-8: 32px;
+  --hs-space-10: 40px;
+  --hs-space-12: 48px;
+
+  /* ---- typography (rem so user font-size preferences are respected: WCAG 1.4.4) ---- */
+  --hs-font-family: var(
+    --ds-font-family-body,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif
+  );
+  --hs-font-mono: var(
+    --ds-font-family-code,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    'Liberation Mono',
+    monospace
+  );
+  --hs-text-xs: 0.75rem;
+  --hs-text-sm: 0.8125rem;
+  --hs-text-md: 0.875rem;
+  --hs-text-lg: 1rem;
+  --hs-text-xl: 1.25rem;
+  --hs-text-2xl: 1.5rem;
+  --hs-text-display: 2rem;
+  --hs-leading-tight: 1.25;
+  --hs-leading-normal: 1.5;
+  --hs-weight-regular: 400;
+  --hs-weight-medium: 500;
+  --hs-weight-semibold: 600;
+  --hs-weight-bold: 700;
+
+  /* ---- shape, elevation, motion, stacking ----
+   * Motion follows Atlassian Design: list hover 50ms, button 150ms, overlay 250ms.
+   * Focus rings stay instant. Reduced-motion in base.css collapses every duration. */
+  --hs-radius-1: 2px;
+  --hs-radius-2: 4px;
+  --hs-radius-control: 6px;
+  --hs-radius-3: 8px;
+  --hs-radius-full: 999px;
+  --hs-elevation-raised: 0 1px 1px var(--hs-shadow), 0 0 1px var(--hs-shadow);
+  --hs-elevation-overlay: 0 8px 12px var(--hs-shadow), 0 0 1px var(--hs-shadow);
+  --hs-duration-instant: 50ms;
+  --hs-duration-fast: 150ms;
+  --hs-duration: 200ms;
+  --hs-duration-enter: 250ms;
+  --hs-ease: cubic-bezier(0.4, 1, 0.6, 1);
+  --hs-ease-out: cubic-bezier(0, 0.4, 0, 1);
+  --hs-z-sticky: 100;
+  --hs-z-dialog: 500;
+  --hs-z-tooltip: 600;
+
+  /* ---- interaction: focus ring >= 2 px (WCAG 2.4.13), target >= 24 x 24 (WCAG 2.5.8) ---- */
+  --hs-focus-ring-width: 2px;
+  --hs-focus-ring-offset: 2px;
+  --hs-target-min: 24px;
+  --hs-control-height: 2rem;
+  --hs-control-height-sm: 1.5rem;
+}

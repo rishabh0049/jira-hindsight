@@ -1,0 +1,157 @@
+/* Global base styles. Components use CSS Modules; only resets and a few utilities live here. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--hs-surface);
+  color: var(--hs-text);
+  font-family: var(--hs-font-family);
+  font-size: var(--hs-text-md);
+  font-weight: var(--hs-weight-regular);
+  line-height: var(--hs-leading-normal);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--hs-weight-semibold);
+  line-height: var(--hs-leading-tight);
+}
+
+h1 {
+  font-size: var(--hs-text-2xl);
+}
+
+h2 {
+  font-size: var(--hs-text-xl);
+}
+
+h3 {
+  font-size: var(--hs-text-lg);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--hs-text-md);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--hs-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--hs-font-mono);
+  font-size: 0.95em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  max-inline-size: 100%;
+}
+
+/* Visible focus for every interactive element (>= 2 px, offset so it never merges with the element). */
+:focus-visible {
+  outline: var(--hs-focus-ring-width) solid var(--hs-focus);
+  outline-offset: var(--hs-focus-ring-offset);
+}
+
+/* Programmatic focus targets (dialogs, headings) get no ring when focused by script or pointer. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Utilities ---------------------------------------------------------------------------------- */
+
+/* Single-line truncation for long stage / status names (EC-85). Pair with a `title` or Tooltip. */
+.hs-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+
+/* Off-screen but still selectable/focusable: used by the clipboard fallback. */
+.hs-offscreen {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Toggled on <html> by Dialog/Drawer so we never write inline styles (CSP). */
+.hs-scroll-lock {
+  overflow: hidden;
+}
+
+/* Motion -------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced colours / Windows high contrast ------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--hs-focus-ring-width) solid Highlight;
+  }
+
+  a {
+    color: LinkText;
+  }
+}

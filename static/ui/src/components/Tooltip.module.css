@@ -1,0 +1,33 @@
+.wrap {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+.tip {
+  position: fixed;
+  inset-block-start: var(--tt-top, 0);
+  inset-inline-start: var(--tt-left, 0);
+  z-index: var(--hs-z-tooltip);
+  max-inline-size: min(20rem, calc(100vw - 8px));
+  padding: var(--hs-space-1) var(--hs-space-2);
+  border-radius: var(--hs-radius-2);
+  background: var(--hs-text);
+  color: var(--hs-surface);
+  font-size: var(--hs-text-sm);
+  font-weight: var(--hs-weight-regular);
+  line-height: var(--hs-leading-normal);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.tip[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

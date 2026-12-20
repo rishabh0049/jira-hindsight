@@ -1,0 +1,49 @@
+.bg1 {
+  fill: var(--hs-loss-1);
+}
+
+.bg2 {
+  fill: var(--hs-loss-2);
+}
+
+.bg3 {
+  fill: var(--hs-loss-3);
+}
+
+.bg4 {
+  fill: var(--hs-loss-4);
+}
+
+.bg5 {
+  fill: var(--hs-loss-5);
+}
+
+.ink {
+  fill: var(--hs-surface);
+  opacity: 0.85;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--hs-surface);
+  stroke-width: 1.25;
+  opacity: 0.85;
+}
+
+@media (forced-colors: active) {
+  .bg1,
+  .bg2,
+  .bg3,
+  .bg4,
+  .bg5 {
+    fill: CanvasText;
+  }
+
+  .ink {
+    fill: Canvas;
+  }
+
+  .stroke {
+    stroke: Canvas;
+  }
+}

@@ -1,0 +1,244 @@
+.describe {
+  color: var(--hs-text-subtle);
+  font-size: var(--hs-text-sm);
+  max-inline-size: 60rem;
+}
+
+.keys {
+  color: var(--hs-text-subtle);
+  font-size: var(--hs-text-sm);
+  margin-block: var(--hs-space-2);
+}
+
+.canvas {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  font-family: var(--hs-font-family);
+  font-size: 12px;
+  overflow: visible;
+}
+
+.node rect {
+  fill: var(--hs-text-subtle);
+}
+
+.node text,
+.lane text,
+.other text,
+.legend text {
+  fill: var(--hs-text);
+  font-size: 13px;
+  font-weight: var(--hs-weight-semibold);
+}
+
+.legend text {
+  font-weight: var(--hs-weight-regular);
+  font-size: 11px;
+}
+
+.legend .legendTitle {
+  font-weight: var(--hs-weight-semibold);
+}
+
+.swatch {
+  stroke: var(--hs-border-input);
+  stroke-width: 1;
+}
+
+.lane rect,
+.other rect {
+  fill: var(--hs-surface-sunken);
+  stroke: var(--hs-border-input);
+  stroke-width: 1;
+}
+
+.edge {
+  cursor: pointer;
+  outline: none;
+}
+
+.ribbon {
+  stroke-opacity: 0.95;
+  stroke-linecap: butt;
+  transition: stroke-opacity var(--hs-duration-instant) var(--hs-ease);
+}
+
+.edge:hover .ribbon {
+  stroke-opacity: 1;
+}
+
+.ring {
+  stroke: var(--hs-focus);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edge:hover .ring {
+  opacity: 0.45;
+}
+
+.edge:focus-visible .ring {
+  opacity: 1;
+}
+
+.other:focus-visible rect,
+.edge:focus-visible .label rect {
+  stroke: var(--hs-focus);
+  stroke-width: 3;
+}
+
+.label rect {
+  fill: var(--hs-surface-raised);
+  stroke: var(--hs-border-input);
+  stroke-width: 1;
+}
+
+.label text {
+  fill: var(--hs-text);
+  font-size: 12px;
+  font-weight: var(--hs-weight-semibold);
+}
+
+.tip {
+  position: absolute;
+  left: var(--tt-x, 50%);
+  top: var(--tt-y, 50%);
+  z-index: var(--hs-z-tooltip);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translate(-50%, 18px);
+  padding: var(--hs-space-2) var(--hs-space-3);
+  border: 1px solid var(--hs-border-input);
+  border-radius: var(--hs-radius-2);
+  background: var(--hs-surface-overlay);
+  box-shadow: var(--hs-elevation-overlay);
+  color: var(--hs-text);
+  font-size: var(--hs-text-sm);
+  white-space: nowrap;
+}
+
+.otherList {
+  margin-block-start: var(--hs-space-3);
+}
+
+.otherHeading {
+  font-size: var(--hs-text-md);
+}
+
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hs-space-1);
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--hs-target-min);
+  padding: 0 var(--hs-space-1);
+  border: 0;
+  border-radius: var(--hs-radius-2);
+  background: none;
+  color: var(--hs-link);
+  font-weight: var(--hs-weight-medium);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  background: var(--hs-subtle-hover);
+  text-decoration-thickness: 2px;
+}
+
+.linkButton:focus-visible {
+  outline: var(--hs-focus-ring-width) solid var(--hs-focus);
+  outline-offset: var(--hs-focus-ring-offset);
+}
+
+.truncate {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  margin-block-start: var(--hs-space-3);
+}
+
+.srOnly:not(:focus-within) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Forced colours: patterns collapse to one ink, so each loss step gets its own dash rhythm. */
+@media (forced-colors: active) {
+  .ribbon {
+    stroke: CanvasText;
+    stroke-opacity: 1;
+  }
+
+  .dash1 {
+    stroke-dasharray: 2 8;
+  }
+
+  .dash2 {
+    stroke-dasharray: 8 6;
+  }
+
+  .dash3 {
+    stroke-dasharray: 14 6;
+  }
+
+  .dash4 {
+    stroke-dasharray: 26 4;
+  }
+
+  .dash5 {
+    stroke-dasharray: none;
+  }
+
+  .node rect {
+    fill: CanvasText;
+  }
+
+  .ring {
+    stroke: Highlight;
+  }
+
+  .label rect,
+  .lane rect,
+  .other rect {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .label text,
+  .node text,
+  .lane text,
+  .other text,
+  .legend text {
+    fill: CanvasText;
+  }
+
+  .tip {
+    border-color: CanvasText;
+  }
+}
