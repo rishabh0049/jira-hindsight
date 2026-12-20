@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). A change to the app's permission scopes is a **major** version and requires site admins to re-consent on upgrade.
+
+## [Unreleased]
+
+### Added
+
+- `npm run check:forge`: runs Forge's own manifest validator offline in CI (caught four Rovo action descriptions over the 255-character schema limit).
+- Initial implementation of Hindsight: Context Loss Index per handoff, learned handoff checklist, Guard issue panel, flow map, replay, trends and observational proof, Rovo agent + MCP tools.
+- `manifest.e2e.yml`: development-only overlay that adds the live e2e web trigger (ADR-0017).
+
+### Security
+
+- Browse users no longer receive admin-entered agent account IDs from `getBootstrap`; the Settings tab hides that list unless the viewer is a project admin.
+- Guard reads reject a work item whose Jira project does not match the authorised key prefix.
+- Rovo and MCP calls share the same per-user token bucket as the Custom UI resolver.
+- Local Vite servers bind to `127.0.0.1`. Production audit now includes the UI lockfile. `prosemirror-view` is overridden to a patched release.
+
+### Changed
+
+- Changelog bulk fetch now accepts Jira's live epoch `created` values (seconds or milliseconds) and normalises them to timestamp strings, so a real project sync can read issue history.
+- Project UI motion and interaction states follow Atlassian durations: 50 ms list hover, 150 ms buttons and switches, 250 ms dialog and drawer enter. Controls use a 6 px radius, the tab row no longer shows a stray scrollbar, and KPI tiles, hotspot rows, table rows, switches and Guard items give quieter hover feedback.
+
+- Default `manifest.yml` no longer declares a dynamic web trigger, so a production deploy can be checked for Runs on Atlassian eligibility.
+- Comment pages accept either the REST `comments` array or the OpenAPI `values` array.
+- Sync runs are persisted as `queued` before discovery.
+- Clarification counting NFKC-normalises comment text.
+- Root `package.json` is `"type": "module"` so Vitest loads `vitest.config.ts` as ESM; Playwright config no longer uses `__dirname`.
+- Stryker dry-runs the core unit suite (`vitest.stryker.config.ts`) so Forge's `process.chdir()` validator no longer blocks mutation testing. Nightly mutation job timeout is 180 minutes.
+- README hero GIF from the UI harness; submission draft in `docs/submission.md`.
