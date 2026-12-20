@@ -1,0 +1,211 @@
+# Hindsight — Forge app manifest (plan/02 §5, decisions D-2, D-5, D-7, D-12).
+#
+# Constraints enforced by tests/integration/manifest.test.ts and `npm run check`:
+#   * scopes are EXACTLY read:jira-work + storage:app (read-only app, never writes to Jira)
+#   * no `licensing`, no `permissions.external`, no `permissions.content` (no unsafe-inline styles/scripts)
+#   * every function handler is `forge-entry.<export of src/handlers/index.ts>` (esbuild bundle, strategy B)
+#   * size well under the 200 KB platform limit (target < 150 KB): share one function across the Rovo actions
+#   * no dynamic web trigger (Runs on Atlassian eligibility). Live e2e uses manifest.e2e.yml on development only.
+modules:
+  jira:projectPage:
+    - key: hindsight-project-page
+      title: Hindsight
+      resource: ui
+      resolver:
+        function: ui-resolver
+
+  jira:issuePanel:
+    - key: hindsight-guard-panel
+      title: Hindsight Guard
+      # Relative to the `ui` resource root => static/ui/build/icons/guard.svg (copied from static/ui/public). SPIKE S3.
+      icon: icons/guard.svg
+      resource: ui
+      resolver:
+        function: ui-resolver
+      viewportSize: medium
+
+  rovo:agent:
+    - key: hindsight-agent
+      name: Hindsight
+      description: Finds where work loses context at handoffs and briefs you before one.
+      icon: resource:ui;icons/agent.svg
+      # resource path `prompts` + relative path `agent.md` => prompts/agent.md (Forge CLI >= 10.6). SPIKE S6.
+      prompt: resource:agent-prompt;agent.md
+      conversationStarters:
+        - What's likely to be missing if I move PROJ-123 forward?
+        - Which handoff loses the most context?
+        - Are we getting better at handoffs?
+        - Brief me before I assign this to an AI agent
+      actions:
+        - get-handoff-brief
+        - find-leaky-handoffs
+        - explain-handoff-edge
+        - get-handoff-trend
+      skills:
+        - handoff-review
+
+  rovo:skill:
+    - key: handoff-review
+      source:
+        dir: skills/handoff-review
+      dependencies:
+        tools:
+          - get-handoff-brief
+          - explain-handoff-edge
+
+  rovo:mcp:
+    - key: hindsight-mcp
+      name: Hindsight handoff tools
+      tools:
+        - get-handoff-brief
+        - find-leaky-handoffs
+        - explain-handoff-edge
+        - get-handoff-trend
+
+  # NOTE: the Rovo action module key is `action` (not `rovo:action`). All four share ONE function and dispatch on
+  # `context.moduleKey`; all are GET so automation-triggered agents may call them (read-only).
+  action:
+    - key: get-handoff-brief
+      name: Get handoff brief
+      function: rovo-router
+      actionVerb: GET
+      description: "Pre-handoff brief for ONE Jira work item: risk tier, items usually
+        missing before its next stage or an AI agent (from this site's history),
+        how much worse handoffs go without them, and comparable issue keys.
+        Statistics and keys only, never ticket text."
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: >-
+            Key of the Jira work item: an uppercase project key, a hyphen and a
+            number, for example PROJ-123. Never a title, a URL or a numeric id.
+    - key: find-leaky-handoffs
+      name: Find leaky handoffs
+      function: rovo-router
+      actionVerb: GET
+      description: "Ranks a Jira project's handoffs (e.g. Define to Build, Build to AI
+        agent) by how often context was lost afterwards, with sample size,
+        confidence interval, dominant signal and top missing item. Use to find
+        where the process leaks. Statistics only."
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Key of the Jira project in uppercase letters, digits or
+            underscores, for example PROJ.
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Optional. How many of the leakiest handoffs to return, a whole
+            number from 1 to 10.
+    - key: explain-handoff-edge
+      name: Explain handoff edge
+      function: rovo-router
+      actionVerb: GET
+      description: 'Explains ONE handoff in a Jira project: loss rate and sample size,
+        dominant loss signals, the learned checklist of items whose absence
+        raises risk, and example issue keys. Use after find-leaky-handoffs.
+        Statistics and keys only.'
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Key of the Jira project in uppercase letters, digits or
+            underscores, for example PROJ.
+        edgeId:
+          title: Handoff edge id
+          type: string
+          required: true
+          description: >-
+            Identifier of the handoff written as from>to using the stages
+            define, build, review, verify, release, done, or agent as the
+            target, for example define>build or build>agent. Copy it from
+            earlier tool results instead of guessing.
+    - key: get-handoff-trend
+      name: Get handoff trend
+      function: rovo-router
+      actionVerb: GET
+      description: "Week-by-week handoff loss rate for a Jira project or one handoff,
+        with sample sizes, and whether it improved after Hindsight's checklist
+        was shown (observational, not causal). Use when asked if handoffs are
+        getting better."
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Key of the Jira project in uppercase letters, digits or
+            underscores, for example PROJ.
+        edgeId:
+          title: Handoff edge id
+          type: string
+          required: false
+          description: >-
+            Optional. Restrict the trend to one handoff written as from>to, for
+            example define>build. Omit it for all handoffs combined.
+        weeks:
+          title: Weeks
+          type: integer
+          required: false
+          description: Optional. How many weeks of history to include, a whole number from
+            4 to 26.
+
+  consumer:
+    - key: sync-queue-consumer
+      queue: hindsight-sync
+      function: sync-consumer
+
+  scheduledTrigger:
+    - key: daily-sync
+      function: scheduled-sync
+      interval: day
+    - key: hourly-watchdog
+      function: watchdog
+      interval: hour
+
+  function:
+    - key: ui-resolver
+      handler: forge-entry.uiResolver
+    - key: rovo-router
+      handler: forge-entry.rovoRouter
+    - key: sync-consumer
+      handler: forge-entry.syncConsumer
+      timeoutSeconds: 300
+    - key: scheduled-sync
+      handler: forge-entry.scheduledSync
+      timeoutSeconds: 120
+    - key: watchdog
+      handler: forge-entry.watchdog
+      timeoutSeconds: 120
+
+resources:
+  # Custom UI build output (Vite). Shared by the project page and the issue panel.
+  - key: ui
+    path: static/ui/build
+  # Agent prompt kept outside the manifest to save manifest bytes (resource path + relative prompt path).
+  - key: agent-prompt
+    path: prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+
+app:
+  id: ari:cloud:ecosystem::app/be384949-b477-4ee8-94b3-fdc5e218c9ae
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+  rovo:
+    tag: hsight
+    description: Find and fix context loss at work handoffs
+    keywords:
+      - handoff
+      - context
+      - agents
