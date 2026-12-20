@@ -1,6 +1,6 @@
 # Architecture
 
-Describes Hindsight **as built**. Where the build departs from the original spec (`plan/`), the deviation is listed in [Deviations from the plan](#deviations-from-the-plan). Decisions are recorded in [`docs/adr/`](adr/).
+Describes Hindsight **as built**. Decisions are recorded in [`docs/adr/`](adr/).
 
 - [1. System context](#1-system-context)
 - [2. Containers](#2-containers)

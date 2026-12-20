@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Internal build plans (`PLAN.md`, `plan/`) and resume bullets are kept out of the public repository.
+
 - Changelog bulk fetch now accepts Jira's live epoch `created` values (seconds or milliseconds) and normalises them to timestamp strings, so a real project sync can read issue history.
 - Project UI motion and interaction states follow Atlassian durations: 50 ms list hover, 150 ms buttons and switches, 250 ms dialog and drawer enter. Controls use a 6 px radius, the tab row no longer shows a stray scrollbar, and KPI tiles, hotspot rows, table rows, switches and Guard items give quieter hover feedback.
 

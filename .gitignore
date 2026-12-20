@@ -36,5 +36,7 @@ Thumbs.db
 .cursor/
 *.log
 
-# local session notes
+# local session notes and build specs
 HANDOFF.md
+PLAN.md
+plan/
