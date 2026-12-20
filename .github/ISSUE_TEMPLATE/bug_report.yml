@@ -1,0 +1,20 @@
+name: Bug report
+description: Something is wrong or surprising
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected. Please do NOT paste ticket text, account ids or tokens.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Hindsight version / environment
+      placeholder: v1.0.0 · development

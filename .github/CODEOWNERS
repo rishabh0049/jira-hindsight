@@ -1,0 +1,6 @@
+# Owner reviews everything; scope/manifest/security-sensitive paths are called out explicitly.
+*                       @rishabh0049
+/manifest.yml           @rishabh0049
+/src/adapters/          @rishabh0049
+/.github/               @rishabh0049
+/SECURITY.md            @rishabh0049

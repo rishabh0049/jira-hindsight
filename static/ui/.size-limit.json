@@ -1,0 +1,9 @@
+[
+  {
+    "name": "UI JS (gzip, all chunks)",
+    "path": "build/assets/*.js",
+    "gzip": true,
+    "limit": "250 kB"
+  },
+  { "name": "UI CSS (gzip)", "path": "build/assets/*.css", "gzip": true, "limit": "30 kB" }
+]

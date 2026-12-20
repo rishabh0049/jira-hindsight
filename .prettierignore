@@ -1,0 +1,20 @@
+node_modules
+coverage
+dist
+reports
+.forge
+.stryker-tmp
+package-lock.json
+static/ui/build
+static/ui/build-harness
+static/ui/package-lock.json
+static/ui/coverage
+src/forge-entry.js
+src/forge-entry.js.map
+tests/fixtures/golden
+playwright-report
+test-results
+# planning docs are owner-authored specs; keep byte-stable
+PLAN.md
+HANDOFF.md
+plan

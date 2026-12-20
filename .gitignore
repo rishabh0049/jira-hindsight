@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+
+# Forge
+.forge/
+
+# build output
+dist/
+coverage/
+src/forge-entry.js
+src/forge-entry.js.map
+static/ui/build/
+static/ui/build-harness/
+static/ui/coverage/
+.stryker-tmp/
+reports/
+*.tsbuildinfo
+
+# secrets / local env (never commit; never read by tooling in this repo)
+.env
+.env.*
+!.env.example
+env.json
+
+# test artifacts
+playwright-report/
+test-results/
+tests/e2e/**/.auth/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.cursor/
+*.log
+
+# local session notes
+HANDOFF.md
