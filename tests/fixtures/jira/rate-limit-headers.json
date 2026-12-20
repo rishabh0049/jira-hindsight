@@ -1,0 +1,40 @@
+{
+  "quota-global": {
+    "status": 429,
+    "headers": {
+      "Retry-After": "3101",
+      "RateLimit-Reason": "jira-quota-global-based",
+      "X-RateLimit-Reset": "2026-12-17T13:00:00Z"
+    },
+    "expected": { "kind": "RATE_LIMIT_QUOTA", "retryAfterSec": 3101, "resetAtMs": 1797512400000 }
+  },
+  "quota-tenant": {
+    "status": 429,
+    "headers": {
+      "Retry-After": "120",
+      "RateLimit-Reason": "jira-quota-tenant-based",
+      "X-RateLimit-Reset": "2026-12-17T12:15:30.000Z"
+    },
+    "expected": { "kind": "RATE_LIMIT_QUOTA", "retryAfterSec": 120 }
+  },
+  "burst": {
+    "status": 429,
+    "headers": { "Retry-After": "7", "RateLimit-Reason": "jira-burst-based" },
+    "expected": { "kind": "RATE_LIMIT_BURST", "retryAfterSec": 7 }
+  },
+  "per-issue-on-write": {
+    "status": 429,
+    "headers": { "Retry-After": "2", "RateLimit-Reason": "jira-per-issue-on-write" },
+    "expected": { "kind": "RATE_LIMIT_BURST", "retryAfterSec": 2 }
+  },
+  "no-reason": {
+    "status": 429,
+    "headers": { "Retry-After": "5" },
+    "expected": { "kind": "RATE_LIMIT_BURST", "retryAfterSec": 5 }
+  },
+  "near-limit-ok": {
+    "status": 200,
+    "headers": { "X-RateLimit-NearLimit": "true" },
+    "expected": { "nearLimit": true }
+  }
+}

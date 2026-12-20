@@ -1,0 +1,75 @@
+{
+  "issueChangeLogs": [
+    {
+      "issueId": "10001",
+      "changeHistories": [
+        {
+          "id": "40001",
+          "created": "2026-11-02T10:00:00.000+0000",
+          "author": {
+            "accountId": "5b10a2844c20165700ede21g",
+            "accountType": "atlassian",
+            "active": true
+          },
+          "items": [
+            {
+              "field": "status",
+              "fieldtype": "jira",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "id": "40002",
+          "created": "2026-11-04T15:30:00.000+0000",
+          "author": { "accountId": "5b10ac8d82e05b22cc7d4ef5", "accountType": "atlassian" },
+          "items": [
+            {
+              "field": "assignee",
+              "fieldtype": "jira",
+              "fieldId": "assignee",
+              "from": "5b10a2844c20165700ede21g",
+              "fromString": "Alex Example",
+              "to": "5b10ac8d82e05b22cc7d4ef5",
+              "toString": "Sam Example"
+            },
+            {
+              "field": "description",
+              "fieldtype": "jira",
+              "fieldId": "description",
+              "from": null,
+              "fromString": "old text",
+              "to": null,
+              "toString": "new text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "issueId": "10002",
+      "changeHistories": [
+        {
+          "id": "40010",
+          "created": "2026-11-06T09:00:00.000+0000",
+          "items": [
+            {
+              "field": "Flagged",
+              "fieldtype": "custom",
+              "fieldId": "customfield_10021",
+              "from": null,
+              "fromString": null,
+              "to": "[10019]",
+              "toString": "Impediment"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nextPageToken": "CiNzeW50aGV0aWMtY2hhbmdlbG9nLXBhZ2UtMg"
+}

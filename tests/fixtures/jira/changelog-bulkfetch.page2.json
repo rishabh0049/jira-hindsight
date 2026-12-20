@@ -1,0 +1,53 @@
+{
+  "issueChangeLogs": [
+    {
+      "issueId": "10002",
+      "changeHistories": [
+        {
+          "id": "40010",
+          "created": "2026-11-06T09:00:00.000+0000",
+          "items": [
+            {
+              "field": "Flagged",
+              "fieldtype": "custom",
+              "fieldId": "customfield_10021",
+              "from": null,
+              "fromString": null,
+              "to": "[10019]",
+              "toString": "Impediment"
+            }
+          ]
+        },
+        {
+          "id": "40011",
+          "created": "2026-11-07T11:45:10.500+0000",
+          "author": {
+            "accountId": "557058:0f4b8f7c-0000-4000-8000-000000000000",
+            "accountType": "app"
+          },
+          "items": [
+            {
+              "field": "status",
+              "fieldtype": "jira",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10002",
+              "toString": "Done"
+            },
+            {
+              "field": "resolution",
+              "fieldtype": "jira",
+              "fieldId": "resolution",
+              "from": null,
+              "fromString": null,
+              "to": "10000",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    { "issueId": "10003", "changeHistories": [] }
+  ]
+}

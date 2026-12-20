@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "node": "24.24.0",
+  "machine": "linux x64 · 12 vCPU (12th Gen Intel(R) Core(TM) i5-12450H) · 10 GB RAM",
+  "metrics": {
+    "core10kMs": 436.43,
+    "core50kMs": 2187.45,
+    "aggregate250kMs": 388.64,
+    "bytesPerInstance": 11.94,
+    "maxShardBytes25k": 33768,
+    "sampleGenMs": 2.73,
+    "guardP95Ms": 0.017,
+    "finalizeHeapMb": 169.69,
+    "simBurstCalls": 58,
+    "simBurstVirtualMs": 146651,
+    "simOutageCalls": 34,
+    "simOutageVirtualMs": 3660000
+  }
+}

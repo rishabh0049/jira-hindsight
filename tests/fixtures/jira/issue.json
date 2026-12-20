@@ -1,0 +1,14 @@
+{
+  "id": "10001",
+  "key": "DEMO-1",
+  "self": "https://example.atlassian.net/rest/api/3/issue/10001",
+  "fields": {
+    "issuetype": { "name": "Story" },
+    "status": { "id": "10001", "name": "In Progress" },
+    "project": { "key": "DEMO" },
+    "created": "2026-11-02T09:14:05.123+0000",
+    "assignee": { "accountId": "5b10a2844c20165700ede21g", "accountType": "atlassian" },
+    "labels": ["backend"],
+    "components": [{ "name": "Auth" }]
+  }
+}

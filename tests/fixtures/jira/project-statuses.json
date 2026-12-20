@@ -1,0 +1,35 @@
+[
+  {
+    "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+    "id": "10001",
+    "name": "Story",
+    "subtask": false,
+    "statuses": [
+      {
+        "id": "10000",
+        "name": "To Do",
+        "statusCategory": { "id": 2, "key": "new", "name": "To Do" }
+      },
+      {
+        "id": "10001",
+        "name": "In Progress",
+        "statusCategory": { "id": 4, "key": "indeterminate", "name": "In Progress" }
+      },
+      {
+        "id": "10002",
+        "name": "Done",
+        "statusCategory": { "id": 3, "key": "done", "name": "Done" }
+      }
+    ]
+  },
+  {
+    "id": "10002",
+    "name": "Bug",
+    "subtask": false,
+    "statuses": [
+      { "id": "10001", "name": "In Progress", "statusCategory": { "key": "indeterminate" } },
+      { "id": "10004", "name": "In Review", "statusCategory": { "key": "indeterminate" } },
+      { "id": "10002", "name": "Done", "statusCategory": { "key": "done" } }
+    ]
+  }
+]

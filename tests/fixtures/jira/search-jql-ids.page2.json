@@ -1,0 +1,7 @@
+{
+  "issues": [
+    { "id": "10004", "self": "https://example.atlassian.net/rest/api/3/issue/10004" },
+    { "id": "10005" }
+  ],
+  "isLast": true
+}

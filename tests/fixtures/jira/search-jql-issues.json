@@ -1,0 +1,116 @@
+{
+  "issues": [
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,customfield_10016.requiredStatusCategory,renderedFields",
+      "id": "10001",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10001",
+      "key": "DEMO-1",
+      "fields": {
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "name": "Story",
+          "subtask": false
+        },
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/10001",
+          "id": "10001",
+          "name": "In Progress",
+          "statusCategory": { "id": 4, "key": "indeterminate", "name": "In Progress" }
+        },
+        "project": {
+          "id": "10000",
+          "key": "DEMO",
+          "name": "Demo Project",
+          "projectTypeKey": "software"
+        },
+        "created": "2026-11-02T09:14:05.123+0000",
+        "resolution": null,
+        "assignee": {
+          "accountId": "5b10a2844c20165700ede21g",
+          "accountType": "atlassian",
+          "active": true
+        },
+        "summary": "SYNTHETIC: customer can reset their password",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                { "type": "text", "text": "SYNTHETIC description text for contract tests only." }
+              ]
+            }
+          ]
+        },
+        "labels": ["backend", "auth"],
+        "components": [{ "id": "10010", "name": "Auth" }],
+        "fixVersions": [],
+        "issuelinks": [
+          {
+            "id": "10200",
+            "type": { "name": "Blocks" },
+            "outwardIssue": { "id": "10002", "key": "DEMO-2" }
+          }
+        ],
+        "attachment": [],
+        "parent": { "id": "10000", "key": "DEMO-0" },
+        "customfield_10016": 3,
+        "comment": {
+          "comments": [
+            {
+              "id": "20001",
+              "author": { "accountId": "5b10ac8d82e05b22cc7d4ef5", "accountType": "atlassian" },
+              "body": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      { "type": "text", "text": "SYNTHETIC: which environment is affected?" }
+                    ]
+                  }
+                ]
+              },
+              "created": "2026-11-03T10:00:00.000+0000",
+              "updated": "2026-11-03T10:00:00.000+0000"
+            }
+          ],
+          "self": "https://example.atlassian.net/rest/api/3/issue/10001/comment",
+          "maxResults": 1,
+          "total": 1,
+          "startAt": 0
+        }
+      }
+    },
+    {
+      "id": "10002",
+      "key": "DEMO-2",
+      "fields": {
+        "issuetype": { "name": "Bug" },
+        "status": { "id": "10002", "name": "Done" },
+        "project": { "key": "DEMO" },
+        "created": "2026-11-05T08:00:00.000+0000",
+        "resolution": { "name": "Done" },
+        "assignee": null,
+        "summary": "SYNTHETIC: crash on empty cart",
+        "description": null,
+        "labels": [],
+        "components": [],
+        "fixVersions": [{ "id": "10100", "name": "1.4.0" }],
+        "issuelinks": [],
+        "attachment": [{ "id": "30001", "filename": "trace.txt" }],
+        "comment": { "comments": [], "total": 0, "startAt": 0, "maxResults": 0 }
+      }
+    },
+    {
+      "id": "10003",
+      "key": "DEMO-3",
+      "fields": {}
+    }
+  ],
+  "nextPageToken": null,
+  "isLast": true
+}

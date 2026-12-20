@@ -1,0 +1,6 @@
+{
+  "source": "synthetic-from-openapi",
+  "replaceWith": "sanitised recordings from spike S2",
+  "generated": "2026-12-17",
+  "note": "These files are HAND-WRITTEN, not recordings. Shapes follow Atlassian's official OpenAPI (swagger-v3) for POST /rest/api/3/search/jql, POST /rest/api/3/changelog/bulkfetch, GET /rest/api/3/issue/{id}/comment, GET /status, /field, /project/{key}/statuses, /mypermissions and GET /issue/{key}. All ids, keys and accountIds are fictitious. Do not treat them as evidence of real Jira behaviour; replace them with sanitised recordings during spike S2 and keep the contract tests green."
+}

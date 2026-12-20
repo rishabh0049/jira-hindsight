@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "BROWSE_PROJECTS": {
+      "id": "10",
+      "key": "BROWSE_PROJECTS",
+      "name": "Browse Projects",
+      "type": "PROJECT",
+      "description": "Ability to browse projects",
+      "havePermission": true
+    },
+    "ADMINISTER_PROJECTS": {
+      "id": "23",
+      "key": "ADMINISTER_PROJECTS",
+      "name": "Administer Projects",
+      "type": "PROJECT",
+      "description": "Ability to administer a project",
+      "havePermission": false
+    }
+  }
+}
