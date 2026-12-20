@@ -1,0 +1,10 @@
+title = "Hindsight"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic Jira pagination cursors used only in fixtures and adapter tests"
+regexes = [
+  '''CiNzeW50aGV0aWMt[A-Za-z0-9+/=]+''',
+]

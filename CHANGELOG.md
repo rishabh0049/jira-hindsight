@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Live e2e on GitHub Actions skips when repository secrets are not configured, so a public clone does not fail the default branch.
 - The UI sandbox scanner allowlists the SVG namespace URL by host, not by substring.
 - Dev-only `qs` is overridden to 6.16.1 so the Stryker toolchain no longer pulls a vulnerable copy.
+- Gitleaks allowlists the synthetic Jira `nextPageToken` fixtures, which are pagination cursors rather than credentials.
+- Playwright screenshot baselines are regenerated on the GitHub `ubuntu-latest` image, including WebKit.
 
 ### Changed
 
