@@ -72,5 +72,8 @@
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "yaml": "^2.8.0"
+  },
+  "overrides": {
+    "qs": "6.16.1"
   }
 }

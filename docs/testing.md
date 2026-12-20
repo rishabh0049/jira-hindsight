@@ -45,7 +45,7 @@ Root `vitest.config.ts`: `src/core/**` lines 95 and branches 90; `src/app/**` li
 
 ## Playwright harness (UI end to end)
 
-`npm run build:harness-ui` builds the UI with a mocked bridge (`static/ui/vite.harness.config.ts`); `npm run test:e2e:ui` runs it. Browsers are downloaded with `npx playwright install chromium firefox webkit` and need system libraries. Installing those needs root, so it is **the owner's command to run**: `sudo npx playwright install-deps`. CI uses `npx playwright install --with-deps`.
+`npm run build:harness-ui` builds the UI with a mocked bridge (`static/ui/vite.harness.config.ts`); `npm run test:e2e:ui` runs it. Browsers are downloaded with `npx playwright install chromium firefox webkit` and need system libraries. Installing those needs root, so it is **the owner's command to run**: `sudo npx playwright install-deps`. CI uses `npx playwright install --with-deps`. Screenshot baselines are host-specific: regenerate them on GitHub with the CI workflow dispatch input `update_snapshots`, then commit the files under `tests/e2e/ui/__screenshots__/`.
 
 ## Live end to end
 

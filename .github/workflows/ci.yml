@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: Regenerate Playwright screenshot baselines on ubuntu-latest
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,7 +88,18 @@ jobs:
           npm --prefix static/ui ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run build:harness-ui
-      - run: npm run test:e2e:ui
+      - name: UI e2e
+        if: ${{ github.event.inputs.update_snapshots != 'true' }}
+        run: npm run test:e2e:ui
+      - name: Regenerate screenshot baselines
+        if: ${{ github.event.inputs.update_snapshots == 'true' }}
+        run: npx playwright test -c tests/e2e/ui/playwright.config.ts --update-snapshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ github.event.inputs.update_snapshots == 'true' }}
+        with:
+          name: playwright-snapshots
+          path: tests/e2e/ui/__screenshots__/
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

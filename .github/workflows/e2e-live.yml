@@ -28,36 +28,70 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Skip when GitHub Actions secrets are not configured
+        id: gate
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+          FORGE_DEV_SITE: ${{ secrets.FORGE_DEV_SITE }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          E2E_TOKEN: ${{ secrets.E2E_TOKEN }}
+          E2E_WEBTRIGGER_URL: ${{ secrets.E2E_WEBTRIGGER_URL }}
+          E2E_PROJECT_KEY: ${{ secrets.E2E_PROJECT_KEY }}
+        run: |
+          missing=0
+          for name in FORGE_EMAIL FORGE_API_TOKEN FORGE_DEV_SITE JIRA_BASE_URL JIRA_EMAIL JIRA_API_TOKEN E2E_TOKEN E2E_WEBTRIGGER_URL E2E_PROJECT_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "Missing secret: $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then
+            echo "Skipping live e2e. Add the listed secrets in GitHub to enable this job."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: |
             package-lock.json
             static/ui/package-lock.json
-      - run: |
+      - if: steps.gate.outputs.run == 'true'
+        run: |
           npm ci
           npm --prefix static/ui ci
           npm install --global "@forge/cli@${FORGE_CLI_MAJOR}"
-      - run: npm run build
+      - if: steps.gate.outputs.run == 'true'
+        run: npm run build
       - name: Use the development e2e manifest (dynamic web trigger; never used for staging/production)
+        if: steps.gate.outputs.run == 'true'
         run: cp manifest.e2e.yml manifest.yml
       - name: forge lint
+        if: steps.gate.outputs.run == 'true'
         env:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: forge lint
       - name: Deploy to development
+        if: steps.gate.outputs.run == 'true'
         env:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: forge deploy -e development --non-interactive
       - name: Install / upgrade on the dev site (idempotent)
+        if: steps.gate.outputs.run == 'true'
         env:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: forge install --upgrade --site "${{ secrets.FORGE_DEV_SITE }}" --product jira --non-interactive -e development
       - name: Live API e2e (seed → sync → assert snapshot)
+        if: steps.gate.outputs.run == 'true'
         env:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
