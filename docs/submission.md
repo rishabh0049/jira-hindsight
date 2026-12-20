@@ -1,6 +1,6 @@
 # Submission package
 
-Filled from `plan/10` §§3, 4 and 7. Every number below was measured in this repository on 2026-12-19 (Node 24.24.0). Live Forge, the demo video, and Devpost itself remain owner steps.
+Every number below was measured in this repository on 2026-12-19 (Node 24.24.0). The demo video and Devpost form remain owner steps.
 
 ## Devpost
 
@@ -43,10 +43,3 @@ Use sample-data mode for statistical views and say so. Live Guard/Rovo only afte
 | 1:55–2:20 | Rovo, then an MCP client                | AI agents are the leakiest handoff. Hindsight briefs your agents — in Rovo, or any MCP client.                                                                                                                   |
 | 2:20–2:40 | Trends / proof and replay               | Weekly loss rates with confidence intervals, labelled association, not causation.                                                                                                                                |
 | 2:40–3:00 | Architecture: read-only, no LLM, no PII | Read-only. No data leaves Atlassian. Deterministic: 1,951 backend tests, 91.17% mutation score on the core. Hindsight — at the moment you need it.                                                               |
-
-## Resume bullets
-
-- Built **Hindsight**, a Forge/TypeScript app for the Atlassian Codegeist 2026 hackathon that measures where teams lose context at work handoffs from Jira history and briefs users and AI agents (Rovo + MCP) at handoff time; deterministic, read-only, no external egress.
-- Designed a snapshot-isolated storage layer on Forge KVS (copy-on-write blocks, atomic manifest flip) and, because KVS has no compare-and-swap, built locks/version checks from TTL'd `setIfAbsent`; idempotent, rate-limit-aware queue pipeline validated by an 18-scenario fault-injection suite plus a randomised chaos test.
-- Implemented explainable statistics (Wilson intervals, z-tests, Benjamini–Hochberg FDR) with golden and property tests; 1,951 backend tests, 97.77% line coverage, 91.17% Stryker mutation score on the core.
-- Shipped an accessible React Custom UI (flow map, replay, trends) with 490 UI tests, Playwright on Chromium + Firefox, axe checks in light/dark, a 186.5 kB gzip JS bundle, and Forge's own manifest validator in CI.
