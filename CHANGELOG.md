@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - Guard reads reject a work item whose Jira project does not match the authorised key prefix.
 - Rovo and MCP calls share the same per-user token bucket as the Custom UI resolver.
 - Local Vite servers bind to `127.0.0.1`. Production audit now includes the UI lockfile. `prosemirror-view` is overridden to a patched release.
+- Live e2e on GitHub Actions skips when repository secrets are not configured, so a public clone does not fail the default branch.
+- The UI sandbox scanner allowlists the SVG namespace URL by host, not by substring.
+- Dev-only `qs` is overridden to 6.16.1 so the Stryker toolchain no longer pulls a vulnerable copy.
 
 ### Changed
 

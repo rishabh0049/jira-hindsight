@@ -77,6 +77,18 @@ function isStringLike(node: ts.Node): node is ts.StringLiteral | ts.NoSubstituti
   return ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node);
 }
 
+/** True only when a URL in `text` is hosted on w3.org, not when that name appears as a substring. */
+function isW3OrgUrlSnippet(text: string): boolean {
+  const match = /https?:\/\/[^\s"'<>]+/i.exec(text);
+  if (match === null) return false;
+  try {
+    const host = new URL(match[0]).hostname.toLowerCase();
+    return host === 'w3.org' || host === 'www.w3.org';
+  } catch {
+    return false;
+  }
+}
+
 function jsxAttrString(attr: ts.JsxAttribute): string | null {
   const init = attr.initializer;
   if (init === undefined) return null;
@@ -332,7 +344,7 @@ describe('scanner positive controls (a rule that cannot fire is worthless)', () 
       el.style.setProperty('--x', '1px');
     `;
     const violations = scanSource('ok.tsx', ok).filter(
-      (v) => !(v.rule === 'xss-url-attribute' && v.text.includes('w3.org')),
+      (v) => !(v.rule === 'xss-url-attribute' && isW3OrgUrlSnippet(v.text)),
     );
     // only the w3.org namespace URL attribute (never fetched) is excluded above; nothing else is flagged
     expect(violations.map((v) => `${v.rule}: ${v.text}`)).toEqual([]);
