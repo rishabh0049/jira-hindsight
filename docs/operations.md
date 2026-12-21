@@ -69,13 +69,13 @@ Per-chunk error codes in `run.errors`: `ISSUE_UNAVAILABLE`, `CHUNK_CORRUPT`, and
 
 ## SLOs
 
-| SLO                | Target                                                                               | How measured                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Snapshot freshness | at most 26 h at p95 for enabled projects                                             | `computedAt` vs now; runs ring                                                               |
-| Sync success       | at least 99 % of runs complete, excluding `PROJECT_INACCESSIBLE`, in the fault suite | `tests/fault`, run history live                                                              |
-| Correctness        | zero partial-snapshot reads                                                          | `invariant` test in `tests/fault/ft10-18.test.ts`                                            |
-| UI load            | p95 under 1.5 s cached                                                               | **not measured in this repo**; verify live                                                   |
-| Guard              | p95 under 1 s                                                                        | core path measured in [`reports/bench.md`](../reports/bench.md); end to end **not measured** |
+| SLO                | Target                                                                               | How measured                                                              |
+| ------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Snapshot freshness | at most 26 h at p95 for enabled projects                                             | `computedAt` vs now; runs ring                                            |
+| Sync success       | at least 99 % of runs complete, excluding `PROJECT_INACCESSIBLE`, in the fault suite | `tests/fault`, run history live                                           |
+| Correctness        | zero partial-snapshot reads                                                          | `invariant` test in `tests/fault/ft10-18.test.ts`                         |
+| UI load            | p95 under 1.5 s cached                                                               | **not measured in this repo**; verify live                                |
+| Guard              | p95 under 1 s                                                                        | core path measured by `npm run bench:report`; end to end **not measured** |
 
 ## Logs
 
@@ -123,24 +123,26 @@ Adding any scope (including `read:jira-user`) is a **major** version: update `AL
 
 ## Live verification checklist
 
-Everything below needs your Atlassian account and cannot be done by the build agent. Spike results are unrecorded as of writing: all code paths marked `// SPIKE` use defensive guesses. Find them with `grep -rn "SPIKE" src manifest.yml manifest.e2e.yml tests` (ignore the generated `src/forge-entry.js`).
+The Forge app is already registered. `manifest.yml` and `manifest.e2e.yml` both contain `app.id` `ari:cloud:ecosystem::app/be384949-b477-4ee8-94b3-fdc5e218c9ae`. Production is installed from the README sharing link. Remaining live checks still need the owner's Atlassian account: Rovo/MCP on the live site, a second-site install, and the demo video.
 
-Owner order (one sitting, development first):
+A new contributor does **not** need Forge login to clone and run `npm run verify`. Use the table below only when deploying or re-checking the live app. Find remaining `// SPIKE` comments with `grep -rn "SPIKE" src manifest.yml manifest.e2e.yml tests` (ignore the generated `src/forge-entry.js`).
+
+Owner order for a fresh deploy or re-check:
 
 1. `source ~/.nvm/nvm.sh && npm ci && npm --prefix static/ui ci && npm run verify`
-2. `npm i -g @forge/cli` then `forge login` then `forge register` (writes the real `app.id` into `manifest.yml`; copy the same id into `manifest.e2e.yml`)
-3. `forge settings set usage-analytics <true|false>` then `npm run build` then `forge lint`
-4. Run spikes S0–S9 in the table below; record each result as an ADR and patch the listed files
+2. `npm i -g @forge/cli` then `forge login`. Do not run `forge register` again; the committed manifests already have the real `app.id`.
+3. `npm run build` then `forge lint`
+4. Re-run any spike in the table below that you changed
 5. Development live e2e: copy `manifest.e2e.yml` over `manifest.yml`, `npm run build`, `forge deploy -e development`, `forge install -e development --site <site> --product jira`, set `E2E_TOKEN`, then `npm run test:e2e:live` with the variables in [testing.md](testing.md#live-end-to-end). Restore `manifest.yml` afterwards
 6. Seed the demo project: export `JIRA_*` / `E2E_PROJECT_KEY` in your own shell, then `npx tsx scripts/seed-jira.ts`
 7. `forge eligibility` on a production-shaped deploy (default `manifest.yml`, no web trigger)
-8. Production deploy, Sharing link, second-site install (S7), Rovo/MCP manual script, demo video, Devpost
+8. Production deploy if the code changed, then the Rovo/MCP manual script, second-site install, demo video, and Devpost
 
 Preconditions (owner, interactive): Node 24, `npm ci` in root and `static/ui`, `npm run build`, `npm i -g @forge/cli`, `forge login`, a development site.
 
 | Spike                         | Steps                                                                                                                                                                                                                                                                                                                                                                                  | Pass criteria                                                                                                      | If it fails, change                                                                                                                                                                                                                                                                   |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **S0** toolchain              | `node -v` (24.x); `forge --version`; `forge whoami`; `forge register` (writes the real `app.id` into `manifest.yml`); `npm run build`; `forge lint`; `forge deploy -e development`; `forge install -e development --site <site> --product jira`                                                                                                                                        | deploy and install succeed                                                                                         | fix login or site; nothing else is testable                                                                                                                                                                                                                                           |
+| **S0** toolchain              | `node -v` (24.x); `forge --version`; `forge whoami`; confirm `manifest.yml` already has the real `app.id`; `npm run build`; `forge lint`; `forge deploy -e development`; `forge install -e development --site <site> --product jira`                                                                                                                                                   | deploy and install succeed                                                                                         | fix login or site; nothing else is testable                                                                                                                                                                                                                                           |
 | **S1** TypeScript strategy    | after S0, open a deployed function (open the project page, then `forge logs -e development`)                                                                                                                                                                                                                                                                                           | handlers `forge-entry.<export>` resolve, stack traces usable, `forge lint` clean                                   | ADR-0001: switch to native TS handlers (strategy A): handler names in `manifest.yml`, drop `scripts/build-backend.ts`                                                                                                                                                                 |
 | **S2** Jira shapes and scopes | enable a seeded project, Sync now; compare `forge lint` scope output with `read:jira-work`; check logs for `CONTRACT`                                                                                                                                                                                                                                                                  | sync completes, no `CONTRACT`, no extra scope requested                                                            | `adapters/forge/jiraSchemas.ts` and `tests/fixtures/jira/*`; if `read:jira-user` is needed, see scope change; the `// SPIKE S2` in `jiraClient.ts` (`key` on every bean)                                                                                                              |
 | **S3** UI under CSP           | open project page and an issue panel in Chrome, Firefox, Safari; toggle Jira dark mode                                                                                                                                                                                                                                                                                                 | renders, no CSP errors in console, copy and CSV download work, icons load                                          | `static/ui` styles (class-only), `icon` path in `manifest.yml` (`// SPIKE S3`), `npm run check:csp`                                                                                                                                                                                   |
@@ -155,9 +157,10 @@ Also confirm: `purgeData` followed by `forge logs` shows `[data.purge] project d
 
 ### Owner-only submission steps
 
-1. `forge register` (once), `forge login` kept fresh, `forge deploy` and `forge install` as above.
+1. `forge login` kept fresh. Redeploy and reinstall only if the app code or manifest changed.
 2. Forge eligibility check for **Runs on Atlassian**: run the Developer console or CLI eligibility check on the production deployment (needs no `permissions.external`, no unsafe CSP; `npm run check` verifies the static part). Record the result.
-3. Production deploy, then Sharing link (S7), tested on a second site.
-4. Demo video: public on YouTube, under 5 minutes, captions; show sample mode, Guard, Rovo, MCP.
-5. Devpost: category, bonus features, install link, testing instructions (sample mode needs no setup), re-read the official rules (eligibility, AI-use clause). Filled draft: [submission.md](submission.md).
-6. Owner-only git: commit, push, tag, release.
+3. Confirm the production Sharing link still installs, then test a second site (S7) if that has not been recorded yet.
+4. Run the Rovo/MCP manual script on the live site if that has not been recorded yet.
+5. Demo video: public on YouTube, under 5 minutes, captions; show sample mode, Guard, Rovo, MCP.
+6. Devpost: category, bonus features, install link, testing instructions (sample mode needs no setup), re-read the official rules (eligibility, AI-use clause). Filled draft: [submission.md](submission.md).
+7. Owner-only git: commit, push, tag, release.

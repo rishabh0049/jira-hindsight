@@ -1,6 +1,6 @@
 # Testing
 
-Forge has no official test runner or KVS emulator, so logic lives in a pure `core`, every external dependency sits behind a port, and the tests use fakes with real platform limits. Test counts and coverage are not hand-typed here: run `npm run coverage` and `npm run bench:report` (see [`reports/bench.md`](../reports/bench.md)).
+Forge has no official test runner or KVS emulator, so logic lives in a pure `core`, every external dependency sits behind a port, and the tests use fakes with real platform limits. Test counts and coverage are not hand-typed here: run `npm run coverage` and `npm run bench:report`. The benchmark report is generated at `reports/bench.md` and is not committed.
 
 ## Pyramid
 
