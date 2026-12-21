@@ -107,8 +107,8 @@ Sample prompts: _"What's likely to be missing if I move PROJ-123 forward?"_, _"W
 ## Development
 
 ```bash
-git clone https://github.com/rishabh0049/hindsight-jira.git
-cd hindsight-jira
+git clone https://github.com/rishabh0049/jira-hindsight.git
+cd jira-hindsight
 nvm use            # Node 24
 npm ci && npm --prefix static/ui ci
 npm run verify     # typecheck · lint · layering · tests+coverage · perf · UI tests · build · checks · audit
