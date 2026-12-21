@@ -28,7 +28,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - Internal build plans (`PLAN.md`, `plan/`) and resume bullets are kept out of the public repository.
-- README and CONTRIBUTING now include the public clone URL and the local verify commands. MCP docs use the committed Forge app id.
+- README and CONTRIBUTING now include the public clone URL and the local verify commands. MCP docs use the committed Forge app id. The public repository is `rishabh0049/jira-hindsight`.
 - README and the submission draft now list the latest measured verify counts: 1,957 backend tests and 489 UI tests.
 
 - Changelog bulk fetch now accepts Jira's live epoch `created` values (seconds or milliseconds) and normalises them to timestamp strings, so a real project sync can read issue history.
