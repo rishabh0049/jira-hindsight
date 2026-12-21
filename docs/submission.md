@@ -1,6 +1,6 @@
 # Submission package
 
-Every number below was measured in this repository on 2026-12-19 (Node 24.24.0). The demo video and Devpost form remain owner steps.
+Every number below was measured in this repository on 2026-12-19 (Node 24.24.0). The public repo, install link, and testing instructions are ready. The demo video and Devpost form remain owner steps.
 
 ## Devpost
 
@@ -18,7 +18,7 @@ Every number below was measured in this repository on 2026-12-19 (Node 24.24.0).
 
 **Challenges:** Jira rate-limit points quotas; Forge KVS write budget; no official Forge test tooling (built ports/fakes/fault injection); reconstructing issue state at handoff time from changelog. Dynamic web triggers make an app ineligible for Runs on Atlassian, so the live e2e hook lives only on `manifest.e2e.yml` (ADR-0017).
 
-**Accomplishments:** deterministic, explainable, read-only, no egress, no LLM. Measured: 1,951 backend tests, 97.77% line coverage, 91.17% Stryker mutation score on `src/core`, 490 UI tests, 103 Playwright Chromium+Firefox passes, UI bundle 186.5 kB gzip JS, core compute 508.06 ms at 10k issues and 2,545.12 ms at 50k issues.
+**Accomplishments:** deterministic, explainable, read-only, no egress, no LLM. Measured: 1,957 backend tests, 97.77% line coverage, 91.17% Stryker mutation score on `src/core`, 489 UI tests, 103 Playwright Chromium+Firefox passes, UI bundle 186.5 kB gzip JS, core compute 508.06 ms at 10k issues and 2,545.12 ms at 50k issues.
 
 **What's next:** business-hours windows, Confluence/Bitbucket signals, Teamwork Graph team mapping, Marketplace listing.
 
@@ -42,4 +42,4 @@ Use sample-data mode for statistical views and say so. Live Guard/Rovo only afte
 | 1:20–1:55 | Guard panel, copy handoff note          | Right at the moment of handoff, Guard shows what's likely missing and gives you a handoff note.                                                                                                                  |
 | 1:55–2:20 | Rovo, then an MCP client                | AI agents are the leakiest handoff. Hindsight briefs your agents — in Rovo, or any MCP client.                                                                                                                   |
 | 2:20–2:40 | Trends / proof and replay               | Weekly loss rates with confidence intervals, labelled association, not causation.                                                                                                                                |
-| 2:40–3:00 | Architecture: read-only, no LLM, no PII | Read-only. No data leaves Atlassian. Deterministic: 1,951 backend tests, 91.17% mutation score on the core. Hindsight — at the moment you need it.                                                               |
+| 2:40–3:00 | Architecture: read-only, no LLM, no PII | Read-only. No data leaves Atlassian. Deterministic: 1,957 backend tests, 91.17% mutation score on the core. Hindsight — at the moment you need it.                                                               |

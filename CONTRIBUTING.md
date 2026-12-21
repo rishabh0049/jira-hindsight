@@ -7,6 +7,9 @@ Thanks for helping. Read [docs/architecture.md](docs/architecture.md) first; dec
 Node 24 (`.nvmrc`; `engines` is `>=24 <25`) and npm.
 
 ```
+git clone https://github.com/rishabh0049/hindsight-jira.git
+cd hindsight-jira
+nvm use
 npm ci
 npm --prefix static/ui ci
 npm run verify

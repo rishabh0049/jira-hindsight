@@ -19,10 +19,10 @@ Outputs are numbers, enums, issue keys and fixed labels only (capped at 50 KB; `
 
 ## Connect Claude Code
 
-Endpoint: `https://mcp.atlassian.com/forge/<appId>`. `<appId>` is the UUID part of `app.id` in `manifest.yml` after `forge register` (the committed manifest holds a placeholder).
+Endpoint: `https://mcp.atlassian.com/forge/be384949-b477-4ee8-94b3-fdc5e218c9ae`. That UUID is the `app.id` already committed in `manifest.yml`.
 
 ```
-claude mcp add --transport http hindsight https://mcp.atlassian.com/forge/<appId>
+claude mcp add --transport http hindsight https://mcp.atlassian.com/forge/be384949-b477-4ee8-94b3-fdc5e218c9ae
 ```
 
 Then run `/mcp` inside Claude Code and complete the OAuth flow.
@@ -37,7 +37,7 @@ Then run `/mcp` inside Claude Code and complete the OAuth flow.
 ## Limitations
 
 - **Preview** platform feature: names, menus and behaviour may change.
-- Tools run **as the invoking user** (`asUser`): the user needs Browse permission, and external clients need the user's consent. Missing consent returns `FORBIDDEN` with a remedy message pointing back here. Remote `asUser` behaviour is unverified (spike S6, see [operations.md](operations.md#live-verification-checklist)).
+- Tools run **as the invoking user** (`asUser`): the user needs Browse permission, and external clients need the user's consent. Missing consent returns `FORBIDDEN` with a remedy message pointing back here. Confirm remote `asUser` behaviour on the live site with the [manual script](testing.md#manual-rovo-and-mcp-script).
 - **Read-only**: all tools are GET; nothing in Jira is changed.
 - Answers come from the last published snapshot (daily sync), not live data; with little history the brief is a generic **baseline** and says so.
 - The shared function infers the action from the payload shape if Forge does not pass `context.moduleKey`.

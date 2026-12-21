@@ -21,10 +21,15 @@ All notable changes to this project are documented here. The format follows [Kee
 - Dev-only `qs` is overridden to 6.16.1 so the Stryker toolchain no longer pulls a vulnerable copy.
 - Gitleaks allowlists the synthetic Jira `nextPageToken` fixtures, which are pagination cursors rather than credentials.
 - Playwright screenshot baselines are regenerated on the GitHub `ubuntu-latest` image, including WebKit.
+- CI secret scanning now runs Gitleaks against the full history, so the first push of a new repository no longer fails on the root commit.
+- Dependabot ignores `@types/node` and `@testing-library/jest-dom` major bumps that do not match the Node 24 toolchain.
+- Stryker's nested `minimatch` is overridden to 11.0.20 so the development-only Dependabot alerts can close without changing the mutation toolchain.
 
 ### Changed
 
 - Internal build plans (`PLAN.md`, `plan/`) and resume bullets are kept out of the public repository.
+- README and CONTRIBUTING now include the public clone URL and the local verify commands. MCP docs use the committed Forge app id.
+- README and the submission draft now list the latest measured verify counts: 1,957 backend tests and 489 UI tests.
 
 - Changelog bulk fetch now accepts Jira's live epoch `created` values (seconds or milliseconds) and normalises them to timestamp strings, so a real project sync can read issue history.
 - Project UI motion and interaction states follow Atlassian durations: 50 ms list hover, 150 ms buttons and switches, 250 ms dialog and drawer enter. Controls use a 6 px radius, the tab row no longer shows a stray scrollbar, and KPI tiles, hotspot rows, table rows, switches and Guard items give quieter hover feedback.

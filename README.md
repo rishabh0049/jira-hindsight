@@ -34,7 +34,7 @@ Every team loses context when work crosses a boundary: design→dev, dev→QA, s
 
 - **Sample data:** open the app → toggle **Show sample data** for the full analytics instantly (deterministic, clearly bannered, never mixed with live data).
 - **Live:** install from the [Hindsight install link](https://developer.atlassian.com/console/install/be384949-b477-4ee8-94b3-fdc5e218c9ae?signature=AYABeBFFISD4eqyZh6Hl5xQNVlwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBQfXg1d%2FeK1ZR2hNBHn2qIAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDF1IZhIqLPO1UW6C5QIBEIA77rN7tUJrJ9vOQ7K%2Fq97qeUCerMoaSTtDa7bStINErQDmrzt3E%2FVxcjvmV%2FhFbxyaEz%2FrHI9wFXnMjCgAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgENcxGqnt%2FeYJ2XgxYe3NHuAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMBgblo5hZvVkNLZ1eAgEQgDtqYAppa2LlQoRGh1Qs2vQ9BbHcpW2hlchHOtef4lOUpIsQacv4yrOxL29Xe8JigyrgR%2BEb4cUWxutmdwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWi7n6KbaZZN9l8gzSw9U4YAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz9gx65aSgNnj%2FAXDACARCAOwkMhgJ%2BNxBOeuhruQgoepjy97sx1y1h%2Ff2BdFBLIaIGVF%2FAVJk5dKc51CcLJ7VfJDTmOZld8waC8JEPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAdIvLwPgLtMQ%2F35%2FZP8YBf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIExQOpOMYIxa7FEzBCXhrOfc3a5V9eY5s7bac2ipFS5uVEUXFYXpxu%2B%2BqRGkHjq6YhOZ7HsbTieV52Ppn7nP8nfiw%3D&product=jira) as a Jira site admin. Then open any project → **Hindsight**, or enable a project in **Settings** and click **Sync now**. Privacy policy: [Hindsight Privacy Policy](https://docs.google.com/document/d/e/2PACX-1vSNU4MFQZnB7L_ev8DY6b0og7UuRIB90_cvvdgzzjH4kboAVkJNUwC3fjab0-d2JbFDTuChrN9Nkqx2/pub).
-- **Locally:** `npm ci && npm --prefix static/ui ci && npm run verify`.
+- **Locally:** clone this repo, then `npm ci && npm --prefix static/ui ci && npm run verify`.
 - **Submission draft:** Devpost text and 3-minute demo script with measured numbers only: [`docs/submission.md`](docs/submission.md).
 
 ## How it works
@@ -88,9 +88,9 @@ Produced by `npm run bench:report` (Node 24.24.0 · linux x64 · 12 vCPU · 12th
 
 | Verification (`npm run verify`, Node 24.24.0)      | Result                                                                                                             |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Backend tests (unit, integration, fault, security) | 1,951 passing in 99 files; 97.77% lines · 91.52% branches · 96.01% statements                                      |
+| Backend tests (unit, integration, fault, security) | 1,957 passing in 99 files; 97.77% lines · 91.46% branches · 95.99% statements                                      |
 | Performance budgets                                | 14 passing, run alone so CPU contention cannot flake them                                                          |
-| UI tests (React, axe in light + dark)              | 490 passing in 32 files; 97.86% lines                                                                              |
+| UI tests (React, axe in light + dark)              | 489 passing in 31 files; 97.86% lines                                                                              |
 | Browser e2e (Playwright)                           | 103 passing on Chromium + Firefox (3 layout-shift specs Chromium-only); WebKit binary installed, host libs missing |
 | Mutation score, `src/core` (Stryker)               | 91.17% (2,355 of 2,583 mutants killed or timed out; gate ≥ 80%)                                                    |
 | UI bundle (gzip)                                   | 186.5 kB JS (budget 250 kB) · 9.04 kB CSS (budget 30 kB)                                                           |
@@ -99,7 +99,7 @@ Produced by `npm run bench:report` (Node 24.24.0 · linux x64 · 12 vCPU · 12th
 ## Rovo & MCP
 
 ```bash
-claude mcp add --transport http hindsight https://mcp.atlassian.com/forge/<appId>
+claude mcp add --transport http hindsight https://mcp.atlassian.com/forge/be384949-b477-4ee8-94b3-fdc5e218c9ae
 ```
 
 Sample prompts: _"What's likely to be missing if I move PROJ-123 forward?"_, _"Which handoff loses the most context?"_, _"Brief me before I assign this to an AI agent."_ Setup and limits: [`docs/mcp.md`](docs/mcp.md).
@@ -107,10 +107,14 @@ Sample prompts: _"What's likely to be missing if I move PROJ-123 forward?"_, _"W
 ## Development
 
 ```bash
+git clone https://github.com/rishabh0049/hindsight-jira.git
+cd hindsight-jira
 nvm use            # Node 24
 npm ci && npm --prefix static/ui ci
 npm run verify     # typecheck · lint · layering · tests+coverage · perf · UI tests · build · checks · audit
 ```
+
+No `.env` file is required for local verify. Live Jira e2e is optional and skipped unless you export the variables in [`docs/testing.md`](docs/testing.md#live-end-to-end). Forge deploy and install stay owner steps.
 
 | Script                                       | Purpose                                                  |
 | -------------------------------------------- | -------------------------------------------------------- |
