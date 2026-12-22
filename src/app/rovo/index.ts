@@ -226,14 +226,25 @@ function failureOf(issues: readonly z.core.$ZodIssue[]): AppError {
     : r.error;
 }
 
+/**
+ * Unknown keys are IGNORED (stripped), not rejected: the platform and LLM runtimes add bookkeeping fields, and a strict
+ * schema turned that into a hard failure on a live site. Every KNOWN field is still validated strictly, and only
+ * validated values are ever used. A rejection is logged with field NAMES only (never values).
+ */
 function parseInputs<S extends z.ZodType>(
+  deps: Pick<QueryDeps, 'logger'>,
+  action: RovoAction,
   schema: S,
   inputs: Json,
 ): { ok: true; value: z.infer<S> } | { ok: false; response: RovoResponse } {
   const parsed = schema.safeParse(inputs);
-  return parsed.success
-    ? { ok: true, value: parsed.data }
-    : { ok: false, response: errorResponse(failureOf(parsed.error.issues)) };
+  if (parsed.success) return { ok: true, value: parsed.data };
+  deps.logger.warn('[rovo.validation] input rejected', {
+    action,
+    inputKeys: Object.keys(inputs).slice(0, 20),
+    failedFields: parsed.error.issues.map((i) => i.path.join('.') || '(root)').slice(0, 20),
+  });
+  return { ok: false, response: errorResponse(failureOf(parsed.error.issues)) };
 }
 
 export async function dispatchRovoAction(
@@ -256,12 +267,12 @@ export async function dispatchRovoAction(
 
     switch (action) {
       case 'get-handoff-brief': {
-        const p = parseInputs(RovoBriefInputSchema.strict(), inputs);
+        const p = parseInputs(deps, 'get-handoff-brief', RovoBriefInputSchema, inputs);
         if (!p.ok) return p.response;
         return fromResult(await getGuardBrief(deps, caller, p.value), (d) => briefOut(d, max));
       }
       case 'find-leaky-handoffs': {
-        const p = parseInputs(RovoLeakyInputSchema.strict(), inputs);
+        const p = parseInputs(deps, 'find-leaky-handoffs', RovoLeakyInputSchema, inputs);
         if (!p.ok) return p.response;
         const r = await getLeakyHandoffs(
           deps,
@@ -272,13 +283,13 @@ export async function dispatchRovoAction(
         return fromResult(r, (d) => leakyOut(d, max));
       }
       case 'explain-handoff-edge': {
-        const p = parseInputs(RovoEdgeInputSchema.strict(), inputs);
+        const p = parseInputs(deps, 'explain-handoff-edge', RovoEdgeInputSchema, inputs);
         if (!p.ok) return p.response;
         const r = await getEdgeDetail(deps, caller, { ...p.value, mode: 'live' });
         return fromResult(r, (d) => edgeOut(d, max));
       }
       case 'get-handoff-trend': {
-        const p = parseInputs(RovoTrendInputSchema.strict(), inputs);
+        const p = parseInputs(deps, 'get-handoff-trend', RovoTrendInputSchema, inputs);
         if (!p.ok) return p.response;
         const r = await getTrends(deps, caller, { ...p.value, mode: 'live' });
         return fromResult(r, (d) => trendOut(d, max));
