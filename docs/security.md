@@ -12,13 +12,13 @@ Reporting a vulnerability: see [`SECURITY.md`](../SECURITY.md). This page is the
 | No LLM                    | scoring is deterministic; Rovo only narrates structured results                                         | ADR-0002                                                     |
 | Identity                  | caller from Forge `context.accountId` only, never from payloads                                         | `tests/security/access-control.test.ts`                      |
 | Per-request authorisation | Browse (and Administer for commands) via `asUser` `mypermissions`                                       | `app/security/permissions.ts`, `queries/common.ts`           |
-| Input validation          | zod `.strict()` on every resolver and Rovo input                                                        | `shared/schemas.ts`                                          |
+| Input validation          | zod on every input; resolvers reject unknown keys, Rovo/MCP inputs strip them                           | `shared/schemas.ts`                                          |
 
 ## STRIDE
 
 | Threat                                   | Vector                                                           | Mitigation                                                                                                                                               | Tests                                                                                                                                      |
 | ---------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Spoofing                                 | forged `accountId` in a resolver or LLM-authored action input    | identity only from runtime context; unknown input keys rejected                                                                                          | SEC-01: `tests/security/access-control.test.ts`; `tests/integration/api/rovo.test.ts`, `resolvers.guard.test.ts`, `handlers.test.ts`       |
+| Spoofing                                 | forged `accountId` in a resolver or LLM-authored action input    | identity only from runtime context; unknown keys rejected (resolvers) or stripped (Rovo/MCP)                                                             | SEC-01: `tests/security/access-control.test.ts`; `tests/integration/api/rovo.test.ts`, `resolvers.guard.test.ts`, `handlers.test.ts`       |
 | Tampering                                | modified settings, run, manifest, blocks                         | zod parse on every read (`CORRUPT_BLOCK`), crc32 before gunzip, immutable versioned keys, settings CAS                                                   | SEC-02: `access-control.test.ts`; `tests/unit/core/codec/corruption.test.ts`; FT-13 in `tests/fault/ft10-18.test.ts`                       |
 | Repudiation                              | admin changes or purges                                          | structured log with project and action only (no accountId, no text)                                                                                      | SEC-03: `access-control.test.ts`                                                                                                           |
 | Information disclosure, cross-project    | user without Browse reads analytics, examples, briefs, Rovo data | `asUser` permission check per request; example ids resolved `asUser`; FORBIDDEN hides existence                                                          | SEC-04: `access-control.test.ts`; SEC-05: `tests/integration/api/queries.test.ts`                                                          |
@@ -54,7 +54,7 @@ Hindsight reads work-item history (status changes, assignee changes, field edits
 
 ## Prompt-injection stance
 
-Tool outputs contain no ticket free text, names or URLs; handoff notes are fixed templates; inputs from the model are untrusted and strict-validated; tools are read-only (GET) so a hijacked agent cannot change Jira; the agent prompt tells the model to treat tool results as data. Residual: the model can still be misled by its own conversation context; Hindsight cannot prevent that.
+Tool outputs contain no ticket free text, names or URLs; handoff notes are fixed templates; inputs from the model are untrusted and validated field by field (unknown keys are stripped); tools are read-only (GET) so a hijacked agent cannot change Jira; the agent prompt tells the model to treat tool results as data. Residual: the model can still be misled by its own conversation context; Hindsight cannot prevent that.
 
 ## Scope allowlist
 

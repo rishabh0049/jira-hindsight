@@ -28,7 +28,21 @@ Every team loses context when work crosses a boundary: design→dev, dev→QA, s
 5. **Trends & proof**: weekly loss rates and a Guard-exposed vs not comparison — honestly labelled _association, not causation_.
 6. **Replay**: animated handoffs (step mode under `prefers-reduced-motion`).
 
-**Trust by construction:** deterministic (no LLM), read-only (`read:jira-work`, `storage:app` only), no external egress, no ticket text or account ids persisted, no per-person metrics.
+**Trust by construction:** deterministic (no LLM), read-only (`read:jira-work`, `storage:app` only), no external egress, no ticket text or people's account ids persisted (only the AI agent ids an admin enters), no per-person metrics.
+
+**Demo video (3 minutes):** <https://youtu.be/7fZp-96nt_E>
+
+## Documentation
+
+| Read this                                                                                      | To learn                                                                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [User guide](docs/user-guide.md)                                                               | **start here**: every tab, the Guard panel, settings and what the numbers mean |
+| [Rovo & MCP](docs/mcp.md)                                                                      | asking Hindsight from Rovo or Claude Code                                      |
+| [Algorithms](docs/algorithms.md)                                                               | exact scoring and statistics                                                   |
+| [Architecture](docs/architecture.md) · [ADRs](docs/adr/README.md)                              | how it is built and why                                                        |
+| [Security](docs/security.md) · [Accessibility](docs/accessibility.md)                          | data, threats, WCAG status                                                     |
+| [Testing](docs/testing.md) · [Operations](docs/operations.md)                                  | verifying, running and releasing                                               |
+| [Submission](docs/submission.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) | project                                                                        |
 
 ## Try it
 
@@ -88,7 +102,7 @@ Produced by `npm run bench:report` (Node 24.24.0 · linux x64 · 12 vCPU · 12th
 
 | Verification (`npm run verify`, Node 24.24.0)      | Result                                                                                                             |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Backend tests (unit, integration, fault, security) | 1,957 passing in 99 files; 97.77% lines · 91.46% branches · 95.99% statements                                      |
+| Backend tests (unit, integration, fault, security) | 1,957 passing in 99 files; 97.77% lines · 91.43% branches · 96.00% statements                                      |
 | Performance budgets                                | 14 passing, run alone so CPU contention cannot flake them                                                          |
 | UI tests (React, axe in light + dark)              | 489 passing in 31 files; 97.86% lines                                                                              |
 | Browser e2e (Playwright)                           | 103 passing on Chromium + Firefox (3 layout-shift specs Chromium-only); WebKit binary installed, host libs missing |
@@ -123,7 +137,7 @@ No `.env` file is required for local verify. Live Jira e2e is optional and skipp
 | `npm run test:mutation`                      | Stryker on `src/core` (nightly gate ≥ 80%)               |
 | `npm run test:e2e:ui`                        | Playwright against the UI harness                        |
 | `npm run test:e2e:live`                      | Live Jira API e2e (skipped without env vars)             |
-| `npm run check`                              | Manifest size, scope allowlist, CSP scan                 |
+| `npm run check`                              | Manifest size, scope allowlist, CSP scan, Forge schema   |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/testing.md`](docs/testing.md).
 
@@ -135,7 +149,8 @@ Read-only, no egress, no LLM, no free text or personal data persisted, permissio
 
 - Clarification detection is a `?`/lexicon heuristic (English by default, pluggable lexicon).
 - Windows use wall-clock time (business-hours calendars are future work).
-- Several Forge behaviours could only be verified against SDK types and docs, not a live site; each is tagged by spike S1–S9 in the code and tracked in the [live verification checklist](docs/operations.md).
+- Live-verified on two Jira Cloud sites (install, sync, Guard panel, project page, Rovo agent with its skill and tools). Not yet verified live: the external MCP-client path, Safari, and a project with a large real history. See the [live verification status](docs/operations.md#live-verification-status).
+- Rovo features need a Jira site where Rovo is enabled (the Jira analytics, Guard and sample data work without it).
 - Next: business-hours windows, Confluence/Bitbucket signals, Teamwork Graph team mapping, Marketplace listing.
 
 ## License

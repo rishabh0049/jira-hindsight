@@ -18,7 +18,7 @@ Runbook, error catalogue, SLOs, logs, release and the owner's live-verification 
 | Run `failed` `CORRUPT_BLOCK`                                                                    | previous block expired or failed checksum                                                                                                                                                                          | previous snapshot is still served; the next sync is forced **full**; just Sync now                                            |
 | Run `failed` `MANIFEST_CORRUPT`                                                                 | manifest unreadable during an incremental finalize                                                                                                                                                                 | Sync now (forced full repairs it)                                                                                             |
 | **Snapshot unreadable** (UI shows corrupt or not-synced after a sync, `CORRUPT_BLOCK` on reads) | tampered or schema-drifted record                                                                                                                                                                                  | Settings, Danger zone: **Purge data** (type `DELETE`), re-enable the project, **Sync now**. Purge works on a corrupt manifest |
-| Guard says "Baseline"                                                                           | fewer than 15 instances on that edge, or nothing learned                                                                                                                                                           | expected; improves with history; Sample preview shows the learned view                                                        |
+| Guard says "Baseline"                                                                           | fewer than 15 instances on that edge, or nothing learned                                                                                                                                                           | expected; improves with history; turn on Show sample data on the project page to see a learned view                           |
 | Guard shows `partial`                                                                           | digest or catalogue missing (no sync in 7+ days), or Jira read failed                                                                                                                                              | Sync now                                                                                                                      |
 | `CONFLICT` on save                                                                              | another admin saved first                                                                                                                                                                                          | Reload, re-apply                                                                                                              |
 | `RATE_LIMITED` in UI                                                                            | 30-request burst per user exceeded                                                                                                                                                                                 | wait the stated seconds                                                                                                       |
@@ -120,6 +120,28 @@ Manifest changes that alter scopes or egress need `forge install --upgrade` and 
 ## Scope change and re-consent
 
 Adding any scope (including `read:jira-user`) is a **major** version: update `ALLOWED_SCOPES` or use `check:scopes --allow`, add an ADR, note it in `CHANGELOG.md` and the README, redeploy; every site admin must approve the upgrade (`forge install --upgrade`). Until approved, the old version keeps running.
+
+## Live verification status
+
+What has actually been checked against live Jira Cloud (2026-12-22), and what has not. Everything not listed here is covered by automated tests only.
+
+| Area                                     | Status         | Evidence                                                                                                                     |
+| ---------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Production deploy, Runs on Atlassian     | verified       | `forge deploy -e production`; `forge eligibility` says eligible                                                              |
+| Install on two sites                     | verified       | `forge install list`: production on two sites (CLI install). The Sharing link itself was not re-run from a third account     |
+| Project page, sample data, Settings      | verified       | loads inside Jira in dark mode; Enable project and Sync now complete (`[sync.finalize] published` in logs)                   |
+| Guard issue panel                        | verified       | baseline checklist, copy handoff note and **Open Hindsight** (router `module` target, see below) on a real issue             |
+| Rovo agent, skill and tools              | verified       | agent appears in Rovo chat, invokes `get-handoff-brief` and `find-leaky-handoffs`, answers with a baseline brief (demo site) |
+| Unknown Rovo input keys                  | fixed live     | Rovo added extra keys and the strict schema rejected the call; inputs are now stripped (fixed in 2.1.0)                      |
+| External MCP client (Claude Code etc.)   | **not tested** | same four tools and router as Rovo; connection and consent flow not exercised                                                |
+| Large real project (thousands of issues) | **not tested** | covered by the performance and fault-injection suites on fakes                                                               |
+| Safari, mobile                           | **not tested** | Chromium and Firefox covered by Playwright                                                                                   |
+
+Notes from the live run:
+
+- **Open Hindsight** uses `router.navigate({ target: 'module', moduleKey: 'hindsight-project-page', projectKey })`. It returned Jira's `/not-found` page while the same app was installed twice on one site (development and production share the module key). With a single install it works. Keep one install per site.
+- **Rovo availability.** Free-plan developer sites do not show Rovo chat or any agents. A Forge demo site (`forge site provision`, free for 90 days, then `forge install -d`) has Rovo.
+- The `app.rovo` block validates in the Forge CLI but not in the published `@forge/manifest` schema; `npm run check:forge` tolerates exactly that one error.
 
 ## Live verification checklist
 

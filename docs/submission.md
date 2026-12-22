@@ -4,6 +4,8 @@ Every number below was measured in this repository on 2026-12-19 (Node 24.24.0).
 
 ## Devpost
 
+**Demo video:** https://youtu.be/7fZp-96nt_E
+
 **Title:** Hindsight — find where work loses context and stop the leak at the handoff
 
 **Tagline:** Hindsight, at the moment you need it.
@@ -24,7 +26,7 @@ Every number below was measured in this repository on 2026-12-19 (Node 24.24.0).
 
 **Built with:** Forge, TypeScript, React, Vite, Rovo, MCP, Vitest, Playwright, fast-check.
 
-**Testing instructions for judges:** 1) Install via link (site admin). 2) Open any project → **Hindsight** (left sidebar _Apps_). 3) Toggle **Sample data** to see full analytics instantly. 4) Open any issue → **Hindsight Guard** panel (works on live data; shows Baseline if little history — click "Preview with sample"). 5) Rovo chat → select **Hindsight** agent → try the 4 starters. 6) Optional: Settings → enable project → Sync now (live). Requires no setup; read-only; no data leaves Atlassian.
+**Testing instructions for judges:** 1) Install via link (site admin). 2) Open any project → **Hindsight** (left sidebar _Apps_). 3) Toggle **Sample data** to see full analytics instantly. 4) Open any issue → **Hindsight Guard** panel (works on live data; shows Baseline if little history; on a project that is not enabled yet it offers "Preview with sample"). 5) Rovo chat → select **Hindsight** agent → try the 4 starters. 6) Optional: Settings → enable project → Sync now (live). Requires no setup; read-only; no data leaves Atlassian.
 
 **Category:** Apps for Software Teams (re-check the gallery before submitting). **Bonus:** Best Agents (Rovo) and Best app with Atlassian MCP — `rovo:agent` + 4 actions + `rovo:skill`; `rovo:mcp` exposing the same tools.
 

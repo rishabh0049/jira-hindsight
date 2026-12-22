@@ -47,7 +47,7 @@ More in [docs/testing.md](docs/testing.md).
 - **Result pattern**: return `Result<T>` (`{ success, data | error }`) across module boundaries; never throw for expected failures. Never return `success: true` when something failed. Throw only for programmer errors (`InvariantError`) and catch at handler boundaries.
 - **Check every storage, queue and Jira result.** Blocking (core data) failures return immediately; non-blocking ones (exposure, analytics, GC) are logged and ignored.
 - **Guard order**: auth, permissions, validation, business rules; each guard logs and returns a failure.
-- **Server-side validation** with zod, `.strict()`, trimmed strings, even if the UI validated.
+- **Server-side validation** with zod (`.strict()`, except Rovo/MCP inputs which strip unknown keys), trimmed strings, even if the UI validated.
 - **Structured logs**: `logger.error('[functionName] Description', { context })`; primitive context only; never PII, accountIds, ticket text or raw payloads.
 - **No per-person data**; no free text in storage or tool outputs (see [docs/security.md](docs/security.md)).
 - Outer try/catch per entry point, inner try/catch around risky operations.

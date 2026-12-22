@@ -34,6 +34,10 @@ Then run `/mcp` inside Claude Code and complete the OAuth flow.
 - "Has the Define to Build handoff in PROJ improved over the last 12 weeks?"
 - "I am about to assign PROJ-123 to an AI agent. Brief me first."
 
+## Verification status
+
+The four tools run through the same router as the in-product Rovo agent. That path is **verified live** (agent selected in Rovo chat on a Forge demo site, tool calls shown, baseline brief returned). Connecting an **external** MCP client (Claude Code and similar), including the admin toggle and OAuth consent, has **not** been tested on a live site yet.
+
 ## Limitations
 
 - **Preview** platform feature: names, menus and behaviour may change.

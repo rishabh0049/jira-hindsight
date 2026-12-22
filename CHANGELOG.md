@@ -10,6 +10,22 @@ All notable changes to this project are documented here. The format follows [Kee
 - Initial implementation of Hindsight: Context Loss Index per handoff, learned handoff checklist, Guard issue panel, flow map, replay, trends and observational proof, Rovo agent + MCP tools.
 - `manifest.e2e.yml`: development-only overlay that adds the live e2e web trigger (ADR-0017).
 
+### Fixed
+
+- Verified live on Jira Cloud: **Open Hindsight** now works when the app is installed once per site (it failed while development and production were both installed on one site).
+- Dev-only web trigger routes on `userPath` (the caller's suffix), not the full path; Rovo actions accept the caller's account from `principal.accountId` or `accountId` in the platform context only.
+- Queue consumer retry delays are clamped to the platform limits (whole seconds, at most 900); oversized retry data is dropped instead of failing the retry; KVS errors `MAX_SIZE`, `MAX_DEPTH` and `KEY_TOO_SHORT` are classified correctly.
+- Incremental sync starts from the previous discovery watermark, not the previous publish time, so issues changed during a long run are not missed.
+- Chunks that never report are closed as dead (`CHUNK_STUCK`) and the run completes `completed_with_errors`; duplicate queue deliveries no longer multiply the finalize poll; stale claims (settings, publish, lease) expire by their own logical time.
+- Capped discovery keeps the most recently updated issues, as documented.
+- Clarification counting ignores a `?` that ends a URL and `?` inside inline code.
+- Four Rovo action descriptions exceeded the Forge 255-character limit and are shortened.
+- Rovo and MCP actions ignore unknown input keys (added by the platform or the model) instead of rejecting the call. Known fields are still validated.
+
+### Documentation
+
+- Added `docs/user-guide.md`, a screen-by-screen guide to every tab, the Guard panel and settings.
+
 ### Security
 
 - Browse users no longer receive admin-entered agent account IDs from `getBootstrap`; the Settings tab hides that list unless the viewer is a project admin.
